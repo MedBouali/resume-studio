@@ -5,7 +5,7 @@ import { Eye, Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EditorSidebar } from "@/components/layout/editor-sidebar";
 import { EditorPanel } from "@/components/editor/editor-panel";
-import { ResumePreviewPlaceholder } from "@/components/editor/resume-preview-placeholder";
+import { ResumePreview } from "@/components/preview/resume-preview";
 import { useEditorWorkspace } from "@/hooks/use-editor-workspace";
 import { cn } from "@/lib/utils";
 
@@ -79,7 +79,7 @@ export function EditorWorkspace() {
             mobileView === "preview" ? "block" : "hidden"
           } lg:block`}
         >
-          <ResumePreviewPlaceholder />
+          <ResumePreview />
         </div>
       </div>
     </main>

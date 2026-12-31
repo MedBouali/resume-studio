@@ -1,0 +1,306 @@
+import type { ReactNode } from "react";
+import type { ResumeData, ResumeSectionId } from "@/types/resume";
+
+interface ResumeSectionProps {
+  sectionId: ResumeSectionId;
+  data: ResumeData;
+  headingColor: string;
+  accentColor: string;
+}
+
+function formatDateRange(startDate: string, endDate: string) {
+  if (!startDate && !endDate) return "";
+
+  const format = (value: string) => {
+    if (!value) return "";
+
+    const [year, month] = value.split("-");
+
+    if (!year || !month) return value;
+
+    const date = new Date(Number(year), Number(month) - 1);
+
+    return date.toLocaleDateString("en-US", {
+      month: "short",
+      year: "numeric",
+    });
+  };
+
+  const start = format(startDate);
+  const end = format(endDate);
+
+  if (start && end) return `${start} – ${end}`;
+  return start || end;
+}
+
+interface SectionHeadingProps {
+  children: ReactNode;
+  headingColor: string;
+  accentColor: string;
+}
+
+function SectionHeading({
+  children,
+  headingColor,
+  accentColor,
+}: SectionHeadingProps) {
+  return (
+    <h2
+      className="mb-3 border-b pb-1 text-sm font-bold uppercase tracking-wider"
+      style={{
+        color: headingColor,
+        borderColor: accentColor,
+      }}
+    >
+      {children}
+    </h2>
+  );
+}
+
+export function ResumeSection({
+  sectionId,
+  data,
+  headingColor,
+  accentColor,
+}: ResumeSectionProps) {
+  const headingProps = { headingColor, accentColor };
+
+  switch (sectionId) {
+    case "personal":
+      return null;
+
+    case "summary":
+      if (!data.summary.trim()) return null;
+
+      return (
+        <section>
+          <SectionHeading {...headingProps}>
+            Professional Summary
+          </SectionHeading>
+          <p className="whitespace-pre-line text-sm leading-relaxed">
+            {data.summary}
+          </p>
+        </section>
+      );
+
+    case "experience":
+      if (data.experience.length === 0) return null;
+
+      return (
+        <section>
+          <SectionHeading {...headingProps}>Work Experience</SectionHeading>
+
+          <div className="space-y-4">
+            {data.experience.map((item) => (
+              <article key={item.id}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <h3 className="text-sm font-semibold">{item.position}</h3>
+
+                  <span className="text-xs text-muted-foreground">
+                    {formatDateRange(
+                      item.startDate,
+                      item.isCurrent ? "Present" : item.endDate,
+                    )}
+                  </span>
+                </div>
+
+                <p className="mt-0.5 text-sm font-medium">
+                  {item.company}
+                  {item.location && ` · ${item.location}`}
+                </p>
+
+                {item.description && (
+                  <p className="mt-2 whitespace-pre-line text-sm leading-relaxed">
+                    {item.description}
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+      );
+
+    case "education":
+      if (data.education.length === 0) return null;
+
+      return (
+        <section>
+          <SectionHeading {...headingProps}>Education</SectionHeading>
+
+          <div className="space-y-4">
+            {data.education.map((item) => (
+              <article key={item.id}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <h3 className="text-sm font-semibold">
+                    {item.degree}
+                    {item.fieldOfStudy && ` in ${item.fieldOfStudy}`}
+                  </h3>
+
+                  <span className="text-xs text-muted-foreground">
+                    {formatDateRange(
+                      item.startDate,
+                      item.isCurrent ? "Present" : item.endDate,
+                    )}
+                  </span>
+                </div>
+
+                <p className="mt-0.5 text-sm font-medium">
+                  {item.institution}
+                  {item.location && ` · ${item.location}`}
+                </p>
+
+                {item.description && (
+                  <p className="mt-2 whitespace-pre-line text-sm leading-relaxed">
+                    {item.description}
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+      );
+
+    case "skills":
+      if (data.skills.length === 0) return null;
+
+      return (
+        <section>
+          <SectionHeading {...headingProps}>Skills</SectionHeading>
+
+          <p className="text-sm leading-relaxed">{data.skills.join(" · ")}</p>
+        </section>
+      );
+
+    case "languages":
+      if (data.languages.length === 0) return null;
+
+      return (
+        <section>
+          <SectionHeading {...headingProps}>Languages</SectionHeading>
+
+          <div className="space-y-1">
+            {data.languages.map((language) => (
+              <p key={language.id} className="text-sm">
+                <span className="font-medium">{language.name}</span>
+                {language.proficiency && (
+                  <span className="text-muted-foreground">
+                    {" "}
+                    · {language.proficiency}
+                  </span>
+                )}
+              </p>
+            ))}
+          </div>
+        </section>
+      );
+
+    case "projects":
+      if (data.projects.length === 0) return null;
+
+      return (
+        <section>
+          <SectionHeading {...headingProps}>Projects</SectionHeading>
+
+          <div className="space-y-4">
+            {data.projects.map((project) => (
+              <article key={project.id}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <h3 className="text-sm font-semibold">{project.name}</h3>
+
+                  <span className="text-xs text-muted-foreground">
+                    {formatDateRange(project.startDate, project.endDate)}
+                  </span>
+                </div>
+
+                {project.role && (
+                  <p className="mt-0.5 text-sm font-medium">{project.role}</p>
+                )}
+
+                {project.url && (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-xs underline"
+                    style={{ color: accentColor }}
+                  >
+                    Project link
+                  </a>
+                )}
+
+                {project.description && (
+                  <p className="mt-2 whitespace-pre-line text-sm leading-relaxed">
+                    {project.description}
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+      );
+
+    case "certifications":
+      if (data.certifications.length === 0) return null;
+
+      return (
+        <section>
+          <SectionHeading {...headingProps}>Certifications</SectionHeading>
+
+          <div className="space-y-3">
+            {data.certifications.map((certification) => (
+              <article key={certification.id}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <h3 className="text-sm font-semibold">
+                    {certification.name}
+                  </h3>
+
+                  <span className="text-xs text-muted-foreground">
+                    {formatDateRange(
+                      certification.issueDate,
+                      certification.expirationDate,
+                    )}
+                  </span>
+                </div>
+
+                {certification.issuer && (
+                  <p className="mt-0.5 text-sm">{certification.issuer}</p>
+                )}
+
+                {certification.credentialUrl && (
+                  <a
+                    href={certification.credentialUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-xs underline"
+                    style={{ color: accentColor }}
+                  >
+                    View credential
+                  </a>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+      );
+
+    case "additional":
+      if (data.additionalInfo.length === 0) return null;
+
+      return (
+        <>
+          {data.additionalInfo.map((item) => (
+            <section key={item.id}>
+              <SectionHeading {...headingProps}>{item.title}</SectionHeading>
+
+              <p className="whitespace-pre-line text-sm leading-relaxed">
+                {item.content}
+              </p>
+            </section>
+          ))}
+        </>
+      );
+
+    default:
+      return null;
+  }
+}

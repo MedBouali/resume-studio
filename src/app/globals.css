@@ -29,7 +29,7 @@
   --destructive: #dc2626;
 
   /* Shape */
-  --radius: 0.75rem;
+  --radius: 0.55rem;
 
   /* Typography */
   --font-sans: var(--font-geist-sans);

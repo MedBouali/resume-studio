@@ -1,51 +1,48 @@
-import { Sparkles } from "lucide-react";
-
-import { Card, CardContent } from "@/components/ui/card";
+import { PersonalInfoForm } from "@/components/forms/personal-info-form";
+import { SummaryForm } from "@/components/forms/summary-form";
+import type { EditorSection } from "@/components/editor/editor-sections";
 
 interface EditorPanelProps {
-  sectionLabel: string;
-  sectionDescription: string;
+  section: EditorSection;
 }
 
-export function EditorPanel({
-  sectionLabel,
-  sectionDescription,
-}: EditorPanelProps) {
+function SectionPlaceholder({ title }: { title: string }) {
   return (
-    <section className="min-h-0 overflow-y-auto bg-background">
-      <div className="mx-auto max-w-2xl p-5 sm:p-8">
-        <div className="mb-8">
-          <p className="mb-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-            Resume editor
-          </p>
+    <div className="rounded-lg border border-dashed p-8 text-center">
+      <p className="text-sm font-medium">{title} form</p>
+      <p className="mt-1 text-sm text-muted-foreground">
+        This section will be implemented in a following step.
+      </p>
+    </div>
+  );
+}
 
-          <h1 className="text-2xl font-semibold tracking-tight">
-            {sectionLabel}
-          </h1>
+export function EditorPanel({ section }: EditorPanelProps) {
+  function renderSectionForm() {
+    switch (section.id) {
+      case "personal":
+        return <PersonalInfoForm />;
 
-          <p className="mt-2 text-sm text-muted-foreground">
-            {sectionDescription}
-          </p>
-        </div>
+      case "summary":
+        return <SummaryForm />;
 
-        <Card className="border-dashed shadow-none">
-          <CardContent className="flex flex-col items-center p-6 text-center sm:p-8">
-            <div className="mb-4 flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <Sparkles className="size-5" />
-            </div>
+      default:
+        return <SectionPlaceholder title={section.label} />;
+    }
+  }
 
-            <h2 className="text-base font-semibold">
-              Your {sectionLabel.toLowerCase()} section
-            </h2>
-
-            <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              This editing area is ready. We`ll add the actual form fields,
-              validation, and resume data management in the next implementation
-              steps.
-            </p>
-          </CardContent>
-        </Card>
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-xl font-semibold tracking-tight">
+          {section.label}
+        </h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {section.description}
+        </p>
       </div>
-    </section>
+
+      {renderSectionForm()}
+    </div>
   );
 }

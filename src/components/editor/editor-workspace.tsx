@@ -67,16 +67,11 @@ export function EditorWorkspace() {
         </div>
 
         <div
-          className={`min-h-0 ${
+          className={`min-h-0 bg-card p-4 lg:p-6 ${
             mobileView === "editor" ? "block" : "hidden"
           } lg:block`}
         >
-          {currentSection && (
-            <EditorPanel
-              sectionLabel={currentSection.label}
-              sectionDescription={currentSection.description}
-            />
-          )}
+          {currentSection && <EditorPanel section={currentSection} />}
         </div>
 
         <div

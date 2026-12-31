@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
 
 import type { ResumeDocument, FontFamily } from "@/types/resume";
-import { ResumeHeader } from "./resume-header";
-import { ResumeSection } from "./resume-section";
+
+import { TEMPLATE_REGISTRY } from "./templates/template-registry";
 
 interface ResumePageProps {
   resume: ResumeDocument;
@@ -24,7 +24,9 @@ const FONT_WEIGHTS = {
 } as const;
 
 export function ResumePage({ resume }: ResumePageProps) {
-  const { data, appearance } = resume;
+  const { appearance, template } = resume;
+
+  const TemplateComponent = TEMPLATE_REGISTRY[template];
 
   const pageStyle: CSSProperties = {
     fontFamily: FONT_FAMILIES[appearance.fontFamily],
@@ -35,41 +37,14 @@ export function ResumePage({ resume }: ResumePageProps) {
     color: appearance.textColor,
     backgroundColor: appearance.backgroundColor,
     padding: `${appearance.pageMargin}mm`,
-    gap: `${appearance.sectionSpacing}px`,
   };
-
-  const isPersonalInfoVisible = !resume.hiddenSections.includes("personal");
 
   return (
     <article
       className="mx-auto min-h-[297mm] w-full max-w-[210mm] shadow-xl print:min-h-0 print:max-w-none print:shadow-none"
       style={pageStyle}
     >
-      {isPersonalInfoVisible && (
-        <ResumeHeader
-          personalInfo={data.personalInfo}
-          headingColor={appearance.headingColor}
-          accentColor={appearance.accentColor}
-        />
-      )}
-
-      <div
-        className="flex flex-col"
-        style={{ gap: `${appearance.sectionSpacing}px` }}
-      >
-        {resume.sectionOrder
-          .filter((sectionId) => sectionId !== "personal")
-          .filter((sectionId) => !resume.hiddenSections.includes(sectionId))
-          .map((sectionId) => (
-            <ResumeSection
-              key={sectionId}
-              sectionId={sectionId}
-              data={data}
-              headingColor={appearance.headingColor}
-              accentColor={appearance.accentColor}
-            />
-          ))}
-      </div>
+      <TemplateComponent resume={resume} />
     </article>
   );
 }

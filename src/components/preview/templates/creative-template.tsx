@@ -1,0 +1,54 @@
+import type { ResumeTemplateProps } from "./template-types";
+import { TemplateSections } from "./template-sections";
+
+export function CreativeTemplate({ resume }: ResumeTemplateProps) {
+  const { data, appearance, hiddenSections } = resume;
+
+  return (
+    <div className="flex flex-col gap-6">
+      {!hiddenSections.includes("personal") && (
+        <header
+          className="rounded-xl p-6"
+          style={{
+            backgroundColor: appearance.primaryColor,
+            color: appearance.backgroundColor,
+          }}
+        >
+          <div
+            className="mb-3 h-1 w-14 rounded-full"
+            style={{ backgroundColor: appearance.accentColor }}
+          />
+
+          <h1 className="text-3xl font-bold">
+            {data.personalInfo.fullName || "Your Name"}
+          </h1>
+
+          {data.personalInfo.jobTitle && (
+            <p className="mt-2 text-base opacity-90">
+              {data.personalInfo.jobTitle}
+            </p>
+          )}
+
+          <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-xs opacity-90">
+            {[
+              data.personalInfo.email,
+              data.personalInfo.phone,
+              data.personalInfo.location,
+              data.personalInfo.website,
+              data.personalInfo.linkedIn,
+              data.personalInfo.github,
+            ]
+              .filter(Boolean)
+              .map((item) => (
+                <span key={item}>{item}</span>
+              ))}
+          </div>
+        </header>
+      )}
+
+      <div className="flex flex-col gap-5">
+        <TemplateSections resume={resume} />
+      </div>
+    </div>
+  );
+}

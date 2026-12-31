@@ -1,0 +1,23 @@
+import type { ResumeTemplateProps } from "./template-types";
+import { ResumeHeader } from "../resume-header";
+import { TemplateSections } from "./template-sections";
+
+export function ModernTemplate({ resume }: ResumeTemplateProps) {
+  const { data, appearance, hiddenSections } = resume;
+
+  return (
+    <div className="flex flex-col gap-6">
+      {!hiddenSections.includes("personal") && (
+        <ResumeHeader
+          personalInfo={data.personalInfo}
+          headingColor={appearance.headingColor}
+          accentColor={appearance.accentColor}
+        />
+      )}
+
+      <div className="flex flex-col gap-5">
+        <TemplateSections resume={resume} />
+      </div>
+    </div>
+  );
+}

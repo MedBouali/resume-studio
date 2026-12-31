@@ -2,6 +2,8 @@ import { PersonalInfoForm } from "@/components/forms/personal-info-form";
 import { SummaryForm } from "@/components/forms/summary-form";
 import { ExperienceForm } from "@/components/forms/experience-form";
 import { EducationForm } from "@/components/forms/education-form";
+import { SkillsForm } from "@/components/forms/skills-form";
+import { LanguagesForm } from "@/components/forms/languages-form";
 import type { EditorSection } from "@/components/editor/editor-sections";
 
 interface EditorPanelProps {
@@ -33,6 +35,12 @@ export function EditorPanel({ section }: EditorPanelProps) {
 
       case "education":
         return <EducationForm />;
+
+      case "skills":
+        return <SkillsForm />;
+
+      case "languages":
+        return <LanguagesForm />;
 
       default:
         return <SectionPlaceholder title={section.label} />;

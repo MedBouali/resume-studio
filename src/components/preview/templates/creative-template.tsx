@@ -39,8 +39,8 @@ export function CreativeTemplate({ resume }: ResumeTemplateProps) {
               data.personalInfo.github,
             ]
               .filter(Boolean)
-              .map((item) => (
-                <span key={item}>{item}</span>
+              .map((item, index) => (
+                <span key={`${item}-${index}`}>{item}</span>
               ))}
           </div>
         </header>

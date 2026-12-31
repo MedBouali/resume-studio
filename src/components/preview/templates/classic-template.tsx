@@ -33,8 +33,8 @@ export function ClassicTemplate({ resume }: ResumeTemplateProps) {
               data.personalInfo.linkedIn,
             ]
               .filter(Boolean)
-              .map((item) => (
-                <span key={item}>{item}</span>
+              .map((item, index) => (
+                <span key={`${item}-${index}`}>{item}</span>
               ))}
           </div>
         </header>

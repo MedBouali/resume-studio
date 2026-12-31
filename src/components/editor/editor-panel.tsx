@@ -6,6 +6,7 @@ import { SkillsForm } from "@/components/forms/skills-form";
 import { LanguagesForm } from "@/components/forms/languages-form";
 import { ProjectsForm } from "@/components/forms/projects-form";
 import { CertificationsForm } from "@/components/forms/certifications-form";
+import { AdditionalInfoForm } from "@/components/forms/additional-info-form";
 import type { EditorSection } from "@/components/editor/editor-sections";
 
 interface EditorPanelProps {
@@ -49,6 +50,9 @@ export function EditorPanel({ section }: EditorPanelProps) {
 
       case "certifications":
         return <CertificationsForm />;
+
+      case "additional":
+        return <AdditionalInfoForm />;
 
       default:
         return <SectionPlaceholder title={section.label} />;

@@ -89,6 +89,104 @@
   --font-sans: var(--font-geist-sans);
 }
 
+/* Resume preview styling */
+
+.resume-page {
+  font-family: var(--resume-font-family);
+  font-size: var(--resume-font-size);
+  font-weight: var(--resume-font-weight);
+  line-height: var(--resume-line-height);
+  letter-spacing: var(--resume-letter-spacing);
+  color: var(--resume-text-color);
+  background-color: var(--resume-background-color);
+  padding: var(--resume-page-margin);
+  text-transform: var(--resume-text-transform);
+}
+
+.resume-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--resume-section-spacing);
+}
+
+.resume-heading {
+  color: var(--resume-heading-color);
+}
+
+.resume-primary {
+  color: var(--resume-primary-color);
+}
+
+.resume-secondary {
+  color: var(--resume-secondary-color);
+}
+
+.resume-accent {
+  color: var(--resume-accent-color);
+}
+
+.resume-divider {
+  border-bottom-style: var(--resume-divider-style);
+}
+
+.resume-profile-picture {
+  width: var(--resume-profile-picture-size);
+  height: var(--resume-profile-picture-size);
+  border-radius: var(--resume-profile-picture-radius);
+  object-fit: cover;
+}
+
+.resume-body-text {
+  font-size: 1em;
+  line-height: inherit;
+}
+
+.resume-small-text {
+  font-size: 0.85em;
+  line-height: inherit;
+}
+
+.resume-large-text {
+  font-size: 1.5em;
+  line-height: inherit;
+}
+
+.resume-muted-text {
+  color: var(--resume-secondary-color);
+}
+
+.resume-heading {
+  color: var(--resume-heading-color);
+  text-transform: var(--resume-heading-transform);
+  text-decoration: var(--resume-heading-decoration);
+}
+
+.resume-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--resume-section-spacing);
+}
+
+.resume-sections[data-layout="two-column"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, auto);
+  column-gap: 1.5rem;
+  row-gap: var(--resume-section-spacing);
+}
+
+.resume-sections > section {
+  min-width: 0;
+  break-inside: avoid;
+}
+
+@media (max-width: 640px) {
+  .resume-sections[data-layout="two-column"] {
+    grid-template-columns: 1fr;
+  }
+}
+
 * {
   box-sizing: border-box;
 }

@@ -8,6 +8,7 @@ import { ProjectsForm } from "@/components/forms/projects-form";
 import { CertificationsForm } from "@/components/forms/certifications-form";
 import { AdditionalInfoForm } from "@/components/forms/additional-info-form";
 import { TemplateGallery } from "@/components/appearance/template-gallery";
+import { AppearancePanel } from "@/components/appearance/appearance-panel";
 import type { EditorSection } from "@/components/editor/editor-sections";
 
 interface EditorPanelProps {
@@ -56,7 +57,12 @@ export function EditorPanel({ section }: EditorPanelProps) {
         return <AdditionalInfoForm />;
 
       case "appearance":
-        return <TemplateGallery />;
+        return (
+          <div className="space-y-6">
+            <AppearancePanel />
+            <TemplateGallery />
+          </div>
+        );
 
       default:
         return <SectionPlaceholder title={section.label} />;

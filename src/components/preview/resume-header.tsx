@@ -34,20 +34,23 @@ export function ResumeHeader({
   return (
     <header className="border-b pb-5" style={{ borderColor: accentColor }}>
       <h1
-        className="text-3xl font-bold tracking-tight"
+        className="resume-large-text font-bold tracking-tight"
         style={{ color: headingColor }}
       >
         {fullName || "Your Name"}
       </h1>
 
       {jobTitle && (
-        <p className="mt-1 text-lg font-medium" style={{ color: accentColor }}>
+        <p
+          className="resume-body-text mt-1 font-medium"
+          style={{ color: accentColor }}
+        >
           {jobTitle}
         </p>
       )}
 
       {contactItems.length > 0 && (
-        <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
+        <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 resume-small-text resume-muted-text">
           {email && <span>{email}</span>}
           {phone && <span>{phone}</span>}
           {location && <span>{location}</span>}

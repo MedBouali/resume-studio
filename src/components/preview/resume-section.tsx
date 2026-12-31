@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { ResumeData, ResumeSectionId } from "@/types/resume";
 
 interface ResumeSectionProps {
@@ -46,10 +46,12 @@ function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <h2
-      className="mb-3 border-b pb-1 text-sm font-bold uppercase tracking-wider"
+      className="resume-heading mb-3 border-b pb-1 resume-body-text font-bold"
       style={{
         color: headingColor,
         borderColor: accentColor,
+        borderBottomStyle:
+          "var(--resume-divider-style)" as CSSProperties["borderBottomStyle"],
       }}
     >
       {children}
@@ -60,10 +62,10 @@ function SectionHeading({
 export function ResumeSection({
   sectionId,
   data,
-  headingColor,
   accentColor,
+  headingColor,
 }: ResumeSectionProps) {
-  const headingProps = { headingColor, accentColor };
+  const headingProps = { accentColor, headingColor };
 
   switch (sectionId) {
     case "personal":
@@ -77,9 +79,7 @@ export function ResumeSection({
           <SectionHeading {...headingProps}>
             Professional Summary
           </SectionHeading>
-          <p className="whitespace-pre-line text-sm leading-relaxed">
-            {data.summary}
-          </p>
+          <p className="whitespace-pre-line resume-body-text">{data.summary}</p>
         </section>
       );
 
@@ -94,9 +94,11 @@ export function ResumeSection({
             {data.experience.map((item) => (
               <article key={item.id}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                  <h3 className="text-sm font-semibold">{item.position}</h3>
+                  <h3 className="resume-body-text font-semibold">
+                    {item.position}
+                  </h3>
 
-                  <span className="text-xs text-muted-foreground">
+                  <span className="resume-muted-text resume-small-text">
                     {formatDateRange(
                       item.startDate,
                       item.isCurrent ? "Present" : item.endDate,
@@ -104,13 +106,13 @@ export function ResumeSection({
                   </span>
                 </div>
 
-                <p className="mt-0.5 text-sm font-medium">
+                <p className="mt-0.5 resume-body-text font-medium">
                   {item.company}
                   {item.location && ` · ${item.location}`}
                 </p>
 
                 {item.description && (
-                  <p className="mt-2 whitespace-pre-line text-sm leading-relaxed">
+                  <p className="mt-2 whitespace-pre-line resume-body-text">
                     {item.description}
                   </p>
                 )}
@@ -131,12 +133,12 @@ export function ResumeSection({
             {data.education.map((item) => (
               <article key={item.id}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                  <h3 className="text-sm font-semibold">
+                  <h3 className="resume-body-text font-semibold">
                     {item.degree}
                     {item.fieldOfStudy && ` in ${item.fieldOfStudy}`}
                   </h3>
 
-                  <span className="text-xs text-muted-foreground">
+                  <span className="resume-muted-text resume-small-text">
                     {formatDateRange(
                       item.startDate,
                       item.isCurrent ? "Present" : item.endDate,
@@ -144,13 +146,13 @@ export function ResumeSection({
                   </span>
                 </div>
 
-                <p className="mt-0.5 text-sm font-medium">
+                <p className="mt-0.5 resume-body-text font-medium">
                   {item.institution}
                   {item.location && ` · ${item.location}`}
                 </p>
 
                 {item.description && (
-                  <p className="mt-2 whitespace-pre-line text-sm leading-relaxed">
+                  <p className="mt-2 whitespace-pre-line resume-body-text">
                     {item.description}
                   </p>
                 )}
@@ -167,7 +169,7 @@ export function ResumeSection({
         <section>
           <SectionHeading {...headingProps}>Skills</SectionHeading>
 
-          <p className="text-sm leading-relaxed">{data.skills.join(" · ")}</p>
+          <p className="resume-body-text">{data.skills.join(" · ")}</p>
         </section>
       );
 
@@ -180,10 +182,10 @@ export function ResumeSection({
 
           <div className="space-y-1">
             {data.languages.map((language) => (
-              <p key={language.id} className="text-sm">
+              <p key={language.id} className="resume-body-text">
                 <span className="font-medium">{language.name}</span>
                 {language.proficiency && (
-                  <span className="text-muted-foreground">
+                  <span className="resume-muted-text">
                     {" "}
                     · {language.proficiency}
                   </span>
@@ -205,15 +207,19 @@ export function ResumeSection({
             {data.projects.map((project) => (
               <article key={project.id}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                  <h3 className="text-sm font-semibold">{project.name}</h3>
+                  <h3 className="resume-body-text font-semibold">
+                    {project.name}
+                  </h3>
 
-                  <span className="text-xs text-muted-foreground">
+                  <span className="resume-muted-text resume-small-text">
                     {formatDateRange(project.startDate, project.endDate)}
                   </span>
                 </div>
 
                 {project.role && (
-                  <p className="mt-0.5 text-sm font-medium">{project.role}</p>
+                  <p className="mt-0.5 resume-body-text font-medium">
+                    {project.role}
+                  </p>
                 )}
 
                 {project.url && (
@@ -221,7 +227,7 @@ export function ResumeSection({
                     href={project.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-xs underline"
+                    className="resume-small-text underline"
                     style={{ color: accentColor }}
                   >
                     Project link
@@ -229,7 +235,7 @@ export function ResumeSection({
                 )}
 
                 {project.description && (
-                  <p className="mt-2 whitespace-pre-line text-sm leading-relaxed">
+                  <p className="mt-2 whitespace-pre-line resume-body-text">
                     {project.description}
                   </p>
                 )}
@@ -250,11 +256,11 @@ export function ResumeSection({
             {data.certifications.map((certification) => (
               <article key={certification.id}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                  <h3 className="text-sm font-semibold">
+                  <h3 className="resume-body-text font-semibold">
                     {certification.name}
                   </h3>
 
-                  <span className="text-xs text-muted-foreground">
+                  <span className="resume-muted-text resume-small-text">
                     {formatDateRange(
                       certification.issueDate,
                       certification.expirationDate,
@@ -263,7 +269,9 @@ export function ResumeSection({
                 </div>
 
                 {certification.issuer && (
-                  <p className="mt-0.5 text-sm">{certification.issuer}</p>
+                  <p className="mt-0.5 resume-body-text">
+                    {certification.issuer}
+                  </p>
                 )}
 
                 {certification.credentialUrl && (
@@ -271,7 +279,7 @@ export function ResumeSection({
                     href={certification.credentialUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-xs underline"
+                    className="resume-small-text underline"
                     style={{ color: accentColor }}
                   >
                     View credential
@@ -292,7 +300,7 @@ export function ResumeSection({
             <section key={item.id}>
               <SectionHeading {...headingProps}>{item.title}</SectionHeading>
 
-              <p className="whitespace-pre-line text-sm leading-relaxed">
+              <p className="whitespace-pre-line resume-body-text">
                 {item.content}
               </p>
             </section>

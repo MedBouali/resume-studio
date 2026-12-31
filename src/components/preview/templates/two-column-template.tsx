@@ -7,7 +7,7 @@ export function TwoColumnTemplate({ resume }: ResumeTemplateProps) {
   const { data, appearance, hiddenSections } = resume;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-[var(--resume-section-spacing)]">
       {!hiddenSections.includes("personal") && (
         <ResumeHeader
           personalInfo={data.personalInfo}
@@ -16,13 +16,13 @@ export function TwoColumnTemplate({ resume }: ResumeTemplateProps) {
         />
       )}
 
-      <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-6">
-        <main className="flex min-w-0 flex-col gap-5">
+      <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-[var(--resume-section-spacing)]">
+        <main className="flex min-w-0 flex-col gap-[var(--resume-section-spacing)]">
           <TemplateSections resume={resume} sections={MAIN_SECTIONS} />
         </main>
 
         <aside
-          className="flex min-w-0 flex-col gap-5 border-l pl-4"
+          className="flex min-w-0 flex-col gap-[var(--resume-section-spacing)] border-l pl-4"
           style={{ borderColor: appearance.accentColor }}
         >
           <TemplateSections resume={resume} sections={SIDEBAR_SECTIONS} />

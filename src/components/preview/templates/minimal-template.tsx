@@ -34,7 +34,7 @@ export function MinimalTemplate({ resume }: ResumeTemplateProps) {
         </header>
       )}
 
-      <div className="flex flex-col gap-6">
+      <div className="resume-sections" data-layout={appearance.columnLayout}>
         <TemplateSections resume={resume} />
       </div>
     </div>

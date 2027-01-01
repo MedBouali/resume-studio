@@ -120,11 +120,13 @@ interface ResumeStore {
 
   // Work experience
   addExperience: (entry?: Partial<NewEntry<WorkExperience>>) => void;
+  duplicateExperience: (id: string) => void;
   updateExperience: (id: string, updates: Partial<WorkExperience>) => void;
   removeExperience: (id: string) => void;
 
   // Education
   addEducation: (entry?: Partial<NewEntry<Education>>) => void;
+  duplicateEducation: (id: string) => void;
   updateEducation: (id: string, updates: Partial<Education>) => void;
   removeEducation: (id: string) => void;
 
@@ -140,6 +142,7 @@ interface ResumeStore {
 
   // Projects
   addProject: (entry?: Partial<NewEntry<ResumeProject>>) => void;
+  duplicateProject: (id: string) => void;
   updateProject: (id: string, updates: Partial<ResumeProject>) => void;
   removeProject: (id: string) => void;
 
@@ -196,6 +199,31 @@ function updateEntry<T extends { id: string }>(
 
 function removeEntry<T extends { id: string }>(entries: T[], id: string): T[] {
   return entries.filter((entry) => entry.id !== id);
+}
+
+function duplicateEntry<T extends { id: string }>(
+  entries: T[],
+  id: string,
+): T[] {
+  const index = entries.findIndex((entry) => entry.id === id);
+
+  if (index === -1) {
+    return entries;
+  }
+
+  let duplicateId = createId();
+  while (entries.some((entry) => entry.id === duplicateId)) {
+    duplicateId = createId();
+  }
+
+  const duplicate = structuredClone(entries[index]);
+  duplicate.id = duplicateId;
+
+  return [
+    ...entries.slice(0, index + 1),
+    duplicate,
+    ...entries.slice(index + 1),
+  ];
 }
 
 export const useResumeStore = create<ResumeStore>()(
@@ -326,6 +354,17 @@ export const useResumeStore = create<ResumeStore>()(
           },
         })),
 
+      duplicateExperience: (id) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: {
+              ...state.resume.data,
+              experience: duplicateEntry(state.resume.data.experience, id),
+            },
+          },
+        })),
+
       updateExperience: (id, updates) =>
         set((state) => ({
           resume: {
@@ -375,6 +414,17 @@ export const useResumeStore = create<ResumeStore>()(
                   entry,
                 ),
               ],
+            },
+          },
+        })),
+
+      duplicateEducation: (id) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: {
+              ...state.resume.data,
+              education: duplicateEntry(state.resume.data.education, id),
             },
           },
         })),
@@ -509,6 +559,17 @@ export const useResumeStore = create<ResumeStore>()(
                   entry,
                 ),
               ],
+            },
+          },
+        })),
+
+      duplicateProject: (id) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: {
+              ...state.resume.data,
+              projects: duplicateEntry(state.resume.data.projects, id),
             },
           },
         })),

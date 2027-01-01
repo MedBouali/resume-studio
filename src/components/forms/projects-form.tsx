@@ -2,7 +2,7 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Plus, Trash2 } from "lucide-react";
+import { Copy, Plus, Trash2 } from "lucide-react";
 
 import { useResumeStore } from "@/store/resume-store";
 import { useResumeFormSync } from "@/hooks/use-resume-form-sync";
@@ -25,6 +25,7 @@ interface ProjectEntryProps {
 }
 
 function ProjectEntry({ project, index }: ProjectEntryProps) {
+  const duplicateProject = useResumeStore((state) => state.duplicateProject);
   const updateProject = useResumeStore((state) => state.updateProject);
   const removeProject = useResumeStore((state) => state.removeProject);
 
@@ -61,15 +62,27 @@ function ProjectEntry({ project, index }: ProjectEntryProps) {
       <CardHeader className="flex flex-row items-center justify-between gap-4">
         <CardTitle className="text-base">Project {index + 1}</CardTitle>
 
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          aria-label={`Remove project ${index + 1}`}
-          onClick={() => removeProject(project.id)}
-        >
-          <Trash2 className="size-4 text-destructive" />
-        </Button>
+        <div className="flex shrink-0 items-center gap-1">
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label={`Duplicate project ${index + 1}`}
+            title={`Duplicate project ${index + 1}`}
+            onClick={() => duplicateProject(project.id)}
+          >
+            <Copy className="size-4" />
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label={`Remove project ${index + 1}`}
+            onClick={() => removeProject(project.id)}
+          >
+            <Trash2 className="size-4 text-destructive" />
+          </Button>
+        </div>
       </CardHeader>
 
       <CardContent>

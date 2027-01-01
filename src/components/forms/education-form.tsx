@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { GraduationCap, Plus, Trash2 } from "lucide-react";
+import { Copy, GraduationCap, Plus, Trash2 } from "lucide-react";
 import { useForm, useWatch } from "react-hook-form";
 
 import { Button } from "@/components/ui/button";
@@ -22,6 +22,9 @@ interface EducationEntryProps {
 }
 
 function EducationEntry({ education }: EducationEntryProps) {
+  const duplicateEducation = useResumeStore(
+    (state) => state.duplicateEducation,
+  );
   const updateEducation = useResumeStore((state) => state.updateEducation);
   const removeEducation = useResumeStore((state) => state.removeEducation);
 
@@ -58,15 +61,27 @@ function EducationEntry({ education }: EducationEntryProps) {
             </p>
           </div>
 
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label="Remove education"
-            onClick={() => removeEducation(education.id)}
-          >
-            <Trash2 className="size-4 text-destructive" />
-          </Button>
+          <div className="flex shrink-0 items-center gap-1">
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-label="Duplicate education"
+              title="Duplicate education"
+              onClick={() => duplicateEducation(education.id)}
+            >
+              <Copy className="size-4" />
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-label="Remove education"
+              onClick={() => removeEducation(education.id)}
+            >
+              <Trash2 className="size-4 text-destructive" />
+            </Button>
+          </div>
         </div>
 
         <form

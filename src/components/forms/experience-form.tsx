@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { BriefcaseBusiness, Plus, Trash2 } from "lucide-react";
+import { BriefcaseBusiness, Copy, Plus, Trash2 } from "lucide-react";
 import { useForm, useWatch } from "react-hook-form";
 
 import { Button } from "@/components/ui/button";
@@ -22,6 +22,9 @@ interface ExperienceEntryProps {
 }
 
 function ExperienceEntry({ experience }: ExperienceEntryProps) {
+  const duplicateExperience = useResumeStore(
+    (state) => state.duplicateExperience,
+  );
   const updateExperience = useResumeStore((state) => state.updateExperience);
   const removeExperience = useResumeStore((state) => state.removeExperience);
 
@@ -58,15 +61,27 @@ function ExperienceEntry({ experience }: ExperienceEntryProps) {
             </p>
           </div>
 
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label="Remove work experience"
-            onClick={() => removeExperience(experience.id)}
-          >
-            <Trash2 className="size-4 text-destructive" />
-          </Button>
+          <div className="flex shrink-0 items-center gap-1">
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-label="Duplicate work experience"
+              title="Duplicate work experience"
+              onClick={() => duplicateExperience(experience.id)}
+            >
+              <Copy className="size-4" />
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-label="Remove work experience"
+              onClick={() => removeExperience(experience.id)}
+            >
+              <Trash2 className="size-4 text-destructive" />
+            </Button>
+          </div>
         </div>
 
         <form

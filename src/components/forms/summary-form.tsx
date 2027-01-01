@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useResumeStore } from "@/store/resume-store";
+import { useResumeFormSync } from "@/hooks/use-resume-form-sync";
 import {
   summarySchema,
   type SummaryFormValues,
@@ -18,12 +19,16 @@ export function SummaryForm() {
   const {
     register,
     handleSubmit,
+    getValues,
+    reset,
     formState: { errors },
   } = useForm<SummaryFormValues>({
     resolver: zodResolver(summarySchema),
     defaultValues: { summary },
     mode: "onBlur",
   });
+
+  useResumeFormSync(reset, getValues, { summary });
 
   const summaryField = register("summary");
 

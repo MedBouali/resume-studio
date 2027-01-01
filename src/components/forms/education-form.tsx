@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useResumeStore } from "@/store/resume-store";
+import { useResumeFormSync } from "@/hooks/use-resume-form-sync";
 import {
   educationSchema,
   type EducationFormValues,
@@ -27,13 +28,17 @@ function EducationEntry({ education }: EducationEntryProps) {
   const {
     register,
     handleSubmit,
+    getValues,
     control,
+    reset,
     formState: { errors },
   } = useForm<EducationFormValues>({
     resolver: zodResolver(educationSchema),
     defaultValues: education,
     mode: "onBlur",
   });
+
+  useResumeFormSync(reset, getValues, education);
 
   const isCurrent = useWatch({
     control,

@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useResumeStore } from "@/store/resume-store";
+import { useResumeFormSync } from "@/hooks/use-resume-form-sync";
 import {
   experienceSchema,
   type ExperienceFormValues,
@@ -27,13 +28,17 @@ function ExperienceEntry({ experience }: ExperienceEntryProps) {
   const {
     register,
     handleSubmit,
+    getValues,
     control,
+    reset,
     formState: { errors },
   } = useForm<ExperienceFormValues>({
     resolver: zodResolver(experienceSchema),
     defaultValues: experience,
     mode: "onBlur",
   });
+
+  useResumeFormSync(reset, getValues, experience);
 
   const isCurrent = useWatch({
     control,

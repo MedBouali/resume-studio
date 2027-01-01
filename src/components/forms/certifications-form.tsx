@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Plus, Trash2 } from "lucide-react";
 
 import { useResumeStore } from "@/store/resume-store";
+import { useResumeFormSync } from "@/hooks/use-resume-form-sync";
 import {
   certificationSchema,
   type CertificationFormValues,
@@ -33,6 +34,8 @@ function CertificationEntry({ certification, index }: CertificationEntryProps) {
   const {
     register,
     handleSubmit,
+    getValues,
+    reset,
     formState: { errors },
   } = useForm<CertificationFormValues>({
     resolver: zodResolver(certificationSchema),
@@ -44,6 +47,14 @@ function CertificationEntry({ certification, index }: CertificationEntryProps) {
       credentialUrl: certification.credentialUrl,
     },
     mode: "onBlur",
+  });
+
+  useResumeFormSync(reset, getValues, {
+    name: certification.name,
+    issuer: certification.issuer,
+    issueDate: certification.issueDate,
+    expirationDate: certification.expirationDate,
+    credentialUrl: certification.credentialUrl,
   });
 
   return (

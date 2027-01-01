@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Plus, Trash2 } from "lucide-react";
 
 import { useResumeStore } from "@/store/resume-store";
+import { useResumeFormSync } from "@/hooks/use-resume-form-sync";
 import {
   additionalInfoSchema,
   type AdditionalInfoFormValues,
@@ -35,6 +36,8 @@ function AdditionalInfoEntry({ entry, index }: AdditionalInfoEntryProps) {
   const {
     register,
     handleSubmit,
+    getValues,
+    reset,
     formState: { errors },
   } = useForm<AdditionalInfoFormValues>({
     resolver: zodResolver(additionalInfoSchema),
@@ -43,6 +46,11 @@ function AdditionalInfoEntry({ entry, index }: AdditionalInfoEntryProps) {
       content: entry.content,
     },
     mode: "onBlur",
+  });
+
+  useResumeFormSync(reset, getValues, {
+    title: entry.title,
+    content: entry.content,
   });
 
   return (

@@ -47,6 +47,8 @@ export function ResumePersistenceProvider({
         return;
       }
 
+      useResumeStore.getState().notifyResumeRestored();
+
       const resume = useResumeStore.getState().resume;
 
       useResumeStore

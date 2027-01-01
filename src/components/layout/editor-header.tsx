@@ -15,6 +15,10 @@ import { useResumeStore } from "@/store/resume-store";
 
 export function EditorHeader() {
   const saveStatus = useResumeStore((state) => state.saveStatus);
+  const canUndo = useResumeStore((state) => state.canUndo);
+  const canRedo = useResumeStore((state) => state.canRedo);
+  const undo = useResumeStore((state) => state.undo);
+  const redo = useResumeStore((state) => state.redo);
 
   function handleDownloadPDF() {
     window.print();
@@ -66,11 +70,27 @@ export function EditorHeader() {
         </div>
 
         <div className="flex items-center gap-1">
-          <Button type="button" variant="ghost" size="icon" disabled>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label="Undo"
+            title="Undo"
+            onClick={undo}
+            disabled={!canUndo}
+          >
             <Undo2 className="size-4" />
           </Button>
 
-          <Button type="button" variant="ghost" size="icon" disabled>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label="Redo"
+            title="Redo"
+            onClick={redo}
+            disabled={!canRedo}
+          >
             <Redo2 className="size-4" />
           </Button>
         </div>

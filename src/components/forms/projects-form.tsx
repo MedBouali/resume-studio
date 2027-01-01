@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Plus, Trash2 } from "lucide-react";
 
 import { useResumeStore } from "@/store/resume-store";
+import { useResumeFormSync } from "@/hooks/use-resume-form-sync";
 import {
   projectSchema,
   type ProjectFormValues,
@@ -30,6 +31,8 @@ function ProjectEntry({ project, index }: ProjectEntryProps) {
   const {
     register,
     handleSubmit,
+    getValues,
+    reset,
     formState: { errors },
   } = useForm<ProjectFormValues>({
     resolver: zodResolver(projectSchema),
@@ -42,6 +45,15 @@ function ProjectEntry({ project, index }: ProjectEntryProps) {
       description: project.description,
     },
     mode: "onBlur",
+  });
+
+  useResumeFormSync(reset, getValues, {
+    name: project.name,
+    role: project.role,
+    url: project.url,
+    startDate: project.startDate,
+    endDate: project.endDate,
+    description: project.description,
   });
 
   return (

@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useResumeStore } from "@/store/resume-store";
+import { useResumeFormSync } from "@/hooks/use-resume-form-sync";
 import { LANGUAGE_PROFICIENCY_LEVELS } from "@/lib/constants/language-proficiency";
 import {
   languageSchema,
@@ -26,6 +27,8 @@ function LanguageEntry({ language }: LanguageEntryProps) {
 
   const {
     register,
+    getValues,
+    reset,
     formState: { errors },
   } = useForm<LanguageFormValues>({
     resolver: zodResolver(languageSchema),
@@ -34,6 +37,11 @@ function LanguageEntry({ language }: LanguageEntryProps) {
       proficiency: language.proficiency as LanguageFormValues["proficiency"],
     },
     mode: "onBlur",
+  });
+
+  useResumeFormSync(reset, getValues, {
+    name: language.name,
+    proficiency: language.proficiency as LanguageFormValues["proficiency"],
   });
 
   return (

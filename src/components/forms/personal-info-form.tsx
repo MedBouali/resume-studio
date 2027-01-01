@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type UseFormRegisterReturn } from "react-hook-form";
 
 import { useResumeStore } from "@/store/resume-store";
+import { useResumeFormSync } from "@/hooks/use-resume-form-sync";
 import {
   personalInfoSchema,
   type PersonalInfoFormValues,
@@ -183,6 +184,7 @@ export function PersonalInfoForm() {
   const {
     register,
     handleSubmit,
+    getValues,
     reset,
     formState: { errors },
   } = useForm<PersonalInfoFormValues>({
@@ -191,24 +193,7 @@ export function PersonalInfoForm() {
     mode: "onBlur",
   });
 
-  useEffect(() => {
-    function syncFormWithStore() {
-      const latestPersonalInfo =
-        useResumeStore.getState().resume.data.personalInfo;
-
-      reset(latestPersonalInfo);
-    }
-
-    if (useResumeStore.persist.hasHydrated()) {
-      syncFormWithStore();
-      return;
-    }
-
-    const unsubscribe =
-      useResumeStore.persist.onFinishHydration(syncFormWithStore);
-
-    return unsubscribe;
-  }, [reset]);
+  useResumeFormSync(reset, getValues, personalInfo);
 
   return (
     <form

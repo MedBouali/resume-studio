@@ -3,6 +3,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
+import { areValuesEqual } from "@/lib/utils";
 import type {
   AdditionalInfo,
   AppearanceSettings,
@@ -67,6 +68,8 @@ const defaultSectionOrder: ResumeSectionId[] = [
   "additional",
 ];
 
+const HISTORY_LIMIT = 50;
+
 function createEmptyResume(id = "resume-default"): ResumeDocument {
   return {
     id,
@@ -95,6 +98,14 @@ type SaveStatus = "saved" | "saving" | "unsaved" | "error";
 
 interface ResumeStore {
   resume: ResumeDocument;
+  past: ResumeDocument[];
+  future: ResumeDocument[];
+  canUndo: boolean;
+  canRedo: boolean;
+  formSyncVersion: number;
+  undo: () => void;
+  redo: () => void;
+  notifyResumeRestored: () => void;
 
   saveStatus: SaveStatus;
   setSaveStatus: (status: SaveStatus) => void;
@@ -154,6 +165,10 @@ interface ResumeStore {
   resetResume: () => void;
 }
 
+type ResumeSetter = (
+  updater: (state: ResumeStore) => Partial<ResumeStore>,
+) => void;
+
 function createId(): string {
   return crypto.randomUUID();
 }
@@ -185,11 +200,63 @@ function removeEntry<T extends { id: string }>(entries: T[], id: string): T[] {
 
 export const useResumeStore = create<ResumeStore>()(
   persist(
-    (set) => ({
+    (setState) => ((set: ResumeSetter): ResumeStore => ({
       resume: createEmptyResume(),
+      past: [],
+      future: [],
+      canUndo: false,
+      canRedo: false,
+      formSyncVersion: 0,
       saveStatus: "unsaved",
 
-      setSaveStatus: (status) => set({ saveStatus: status }),
+      undo: () =>
+        setState((state) => {
+          if (!state.past.length) {
+            return state;
+          }
+
+          const resume = state.past[state.past.length - 1];
+          const past = state.past.slice(0, -1);
+          const future = [state.resume, ...state.future].slice(
+            0,
+            HISTORY_LIMIT,
+          );
+
+          return {
+            resume,
+            past,
+            future,
+            canUndo: past.length > 0,
+            canRedo: future.length > 0,
+            formSyncVersion: state.formSyncVersion + 1,
+          };
+        }),
+
+      redo: () =>
+        setState((state) => {
+          if (!state.future.length) {
+            return state;
+          }
+
+          const [resume, ...future] = state.future;
+          const past = [...state.past, state.resume].slice(-HISTORY_LIMIT);
+
+          return {
+            resume,
+            past,
+            future,
+            canUndo: past.length > 0,
+            canRedo: future.length > 0,
+            formSyncVersion: state.formSyncVersion + 1,
+          };
+        }),
+
+      notifyResumeRestored: () =>
+        setState((state) => ({
+          formSyncVersion: state.formSyncVersion + 1,
+        })),
+
+      setSaveStatus: (status) => setState({ saveStatus: status }),
 
       // Resume metadata
       setResumeName: (name) =>
@@ -331,7 +398,7 @@ export const useResumeStore = create<ResumeStore>()(
         set((state) => ({
           resume: {
             ...state.resume,
-            data: { ...state.resume.data, skills },
+            data: { ...state.resume.data, skills: [...skills] },
           },
         })),
 
@@ -590,7 +657,7 @@ export const useResumeStore = create<ResumeStore>()(
         set((state) => ({
           resume: {
             ...state.resume,
-            sectionOrder: sections,
+            sectionOrder: [...sections],
           },
         })),
 
@@ -599,7 +666,27 @@ export const useResumeStore = create<ResumeStore>()(
         set(() => ({
           resume: createEmptyResume(createId()),
         })),
-    }),
+    }))((updater) =>
+      setState((state) => {
+        const updates = updater(state);
+
+        if (!updates.resume) {
+          return updates;
+        }
+
+        if (areValuesEqual(state.resume, updates.resume)) {
+          return state;
+        }
+
+        return {
+          ...updates,
+          past: [...state.past, state.resume].slice(-HISTORY_LIMIT),
+          future: [],
+          canUndo: true,
+          canRedo: false,
+        };
+      }),
+    ),
     {
       name: "resume-studio-storage",
       partialize: (state) => ({

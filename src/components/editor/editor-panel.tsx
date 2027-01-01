@@ -59,8 +59,8 @@ export function EditorPanel({ section }: EditorPanelProps) {
       case "appearance":
         return (
           <div className="space-y-6">
-            <AppearancePanel />
             <TemplateGallery />
+            <AppearancePanel />
           </div>
         );
 

@@ -27,26 +27,39 @@ export function ResumeProfilePicture({
 
   const size = appearance.profilePictureSize;
 
+  const borderRadius = {
+    circle: "50%",
+    square: "0",
+    "rounded-square": "0.5rem",
+  }[appearance.profilePictureShape];
+
   return (
     <div className={POSITION_CLASSES[appearance.profilePicturePosition]}>
-      <Image
-        src={profilePicture}
-        alt={`${fullName || "Resume owner"} profile`}
-        width={size}
-        height={size}
-        unoptimized
-        className="block shrink-0 object-cover mb-2"
+      <div
+        className="resume-profile-picture-frame"
         style={{
           width: `${size}px`,
           height: `${size}px`,
-          borderRadius:
-            appearance.profilePictureShape === "circle"
-              ? "50%"
-              : appearance.profilePictureShape === "rounded-square"
-                ? "0.5rem"
-                : "0",
+          borderRadius,
+          overflow: "hidden",
+          flexShrink: 0,
+          marginBottom: "0.5rem",
         }}
-      />
+      >
+        <Image
+          src={profilePicture}
+          alt={`${fullName || "Resume owner"} profile`}
+          width={size}
+          height={size}
+          unoptimized
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            display: "block",
+          }}
+        />
+      </div>
     </div>
   );
 }

@@ -1,8 +1,14 @@
+"use client";
+
 import { ArrowDownToLine, Check, FileUser, Redo2, Undo2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
 export function EditorHeader() {
+  function handleDownloadPDF() {
+    window.print();
+  }
+
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-card px-4 sm:px-6">
       <div className="flex min-w-0 items-center gap-3">
@@ -59,11 +65,7 @@ export function EditorHeader() {
           <Redo2 />
         </Button>
 
-        <Button
-          type="button"
-          disabled
-          title="PDF export will be implemented in a later milestone"
-        >
+        <Button type="button" onClick={handleDownloadPDF}>
           <ArrowDownToLine />
           <span className="hidden sm:inline">Download PDF</span>
         </Button>

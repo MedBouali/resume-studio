@@ -44,7 +44,11 @@ export function getResumeAppearanceStyles(
     "--resume-column-layout": appearance.columnLayout,
     "--resume-profile-picture-size": `${appearance.profilePictureSize}px`,
     "--resume-profile-picture-radius":
-      appearance.profilePictureShape === "circle" ? "50%" : "0",
+      appearance.profilePictureShape === "circle"
+        ? "50%"
+        : appearance.profilePictureShape === "rounded-square"
+          ? "0.5rem"
+          : "0",
 
     "--resume-heading-transform":
       appearance.headingStyle === "uppercase" ? "uppercase" : "none",

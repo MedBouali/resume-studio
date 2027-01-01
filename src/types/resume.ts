@@ -4,7 +4,15 @@ export type ResumeTemplate =
   | "minimal"
   | "creative"
   | "executive"
-  | "two-column";
+  | "two-column"
+  | "nordic"
+  | "corporate"
+  | "tech-pro"
+  | "elegant"
+  | "bold"
+  | "academic"
+  | "timeline"
+  | "professional-sidebar";
 
 export type FontFamily =
   | "geist"

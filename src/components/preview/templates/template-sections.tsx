@@ -4,9 +4,14 @@ import { ResumeSection } from "../resume-section";
 interface TemplateSectionsProps {
   resume: ResumeDocument;
   sections?: ResumeSectionId[];
+  variant?: "timeline";
 }
 
-export function TemplateSections({ resume, sections }: TemplateSectionsProps) {
+export function TemplateSections({
+  resume,
+  sections,
+  variant,
+}: TemplateSectionsProps) {
   const { data, appearance, sectionOrder, hiddenSections } = resume;
 
   const visibleSections = sectionOrder.filter((sectionId) => {
@@ -26,6 +31,7 @@ export function TemplateSections({ resume, sections }: TemplateSectionsProps) {
           data={data}
           headingColor={appearance.headingColor}
           accentColor={appearance.accentColor}
+          variant={variant}
         />
       ))}
     </>

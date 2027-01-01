@@ -1,123 +1,201 @@
-import type { ResumeTemplate } from "@/types/resume";
+"use client";
+
+import { memo, useEffect, useRef, useState } from "react";
+import type {
+  AppearanceSettings,
+  ResumeDocument,
+  ResumeTemplate,
+} from "@/types/resume";
+import { defaultAppearance } from "@/store/resume-store";
+import { getResumeAppearanceStyles } from "@/lib/utils/resume-appearance";
+import { TEMPLATE_REGISTRY } from "@/components/preview/templates/template-registry";
 
 interface TemplateThumbnailProps {
   template: ResumeTemplate;
 }
 
-function Line({
-  width = "100%",
-  className = "",
-}: {
-  width?: string;
-  className?: string;
-}) {
+const thumbnailAppearance: Record<
+  ResumeTemplate,
+  Partial<AppearanceSettings>
+> = {
+  modern: { primaryColor: "#2563eb", accentColor: "#2563eb" },
+  classic: { headingColor: "#292524", accentColor: "#78716c" },
+  minimal: { headingColor: "#334155", accentColor: "#94a3b8" },
+  creative: { primaryColor: "#4f46e5", accentColor: "#a78bfa" },
+  executive: { headingColor: "#1e293b", accentColor: "#b77935" },
+  "two-column": { headingColor: "#334155", accentColor: "#0f766e" },
+  nordic: { headingColor: "#334155", accentColor: "#668477" },
+  corporate: { headingColor: "#172a45", accentColor: "#b08a50" },
+  "tech-pro": { headingColor: "#152536", accentColor: "#0e9f8a" },
+  elegant: { headingColor: "#3d3432", accentColor: "#a77e68" },
+  bold: { primaryColor: "#273f72", accentColor: "#f1b34b" },
+  academic: { headingColor: "#312f2b", accentColor: "#6d7d68" },
+  timeline: { headingColor: "#283d47", accentColor: "#3b8990" },
+  "professional-sidebar": { headingColor: "#26384b", accentColor: "#377c78" },
+};
+
+const SAMPLE_RESUME: ResumeDocument = {
+  id: "template-gallery-sample",
+  name: "Template preview",
+  template: "modern",
+  appearance: defaultAppearance,
+  sectionOrder: [
+    "personal",
+    "summary",
+    "experience",
+    "education",
+    "skills",
+    "languages",
+    "projects",
+    "certifications",
+    "additional",
+  ],
+  hiddenSections: [],
+  data: {
+    personalInfo: {
+      fullName: "Alex Morgan",
+      jobTitle: "Product Designer",
+      email: "alex.morgan@email.com",
+      phone: "+1 (415) 555-0182",
+      location: "San Francisco, CA",
+      website: "",
+      linkedIn: "",
+      github: "",
+      profilePicture: null,
+    },
+    summary:
+      "Product designer shaping clear, human-centered experiences. I bring research, systems thinking, and craft together to help teams solve meaningful problems.",
+    experience: [
+      {
+        id: "sample-experience-1",
+        company: "Northstar Studio",
+        position: "Senior Product Designer",
+        location: "San Francisco, CA",
+        startDate: "2022-03",
+        endDate: "",
+        isCurrent: true,
+        description:
+          "Led product design across a suite of collaboration tools, improving activation by 28%. Built a shared design system adopted by four product teams.",
+      },
+      {
+        id: "sample-experience-2",
+        company: "Fieldwork",
+        position: "Product Designer",
+        location: "Oakland, CA",
+        startDate: "2019-06",
+        endDate: "2022-02",
+        isCurrent: false,
+        description:
+          "Partnered with product and engineering to ship accessible customer experiences from discovery through launch.",
+      },
+    ],
+    education: [
+      {
+        id: "sample-education-1",
+        institution: "California College of the Arts",
+        degree: "BFA",
+        fieldOfStudy: "Interaction Design",
+        location: "San Francisco, CA",
+        startDate: "2015-08",
+        endDate: "2019-05",
+        isCurrent: false,
+        description: "",
+      },
+    ],
+    skills: [
+      "Product strategy",
+      "Prototyping",
+      "Design systems",
+      "Figma",
+      "User research",
+      "Accessibility",
+    ],
+    languages: [
+      { id: "sample-language-1", name: "English", proficiency: "Native" },
+      { id: "sample-language-2", name: "Spanish", proficiency: "Fluent" },
+    ],
+    projects: [
+      {
+        id: "sample-project-1",
+        name: "Open City",
+        role: "Design lead",
+        url: "",
+        startDate: "2023-01",
+        endDate: "2023-09",
+        description:
+          "A community-led map helping residents discover local public spaces.",
+      },
+    ],
+    certifications: [
+      {
+        id: "sample-certification-1",
+        name: "Certified Accessibility Specialist",
+        issuer: "IAAP",
+        issueDate: "2023-04",
+        expirationDate: "",
+        credentialUrl: "",
+      },
+    ],
+    additionalInfo: [
+      {
+        id: "sample-additional-1",
+        title: "Community",
+        content: "Design mentor · AIGA San Francisco",
+      },
+    ],
+  },
+};
+
+const A4_WIDTH_PX = (210 * 96) / 25.4;
+
+export const TemplateThumbnail = memo(function TemplateThumbnail({
+  template,
+}: TemplateThumbnailProps) {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.2);
+  const TemplateComponent = TEMPLATE_REGISTRY[template];
+  const appearance = {
+    ...defaultAppearance,
+    ...thumbnailAppearance[template],
+  };
+  const resume: ResumeDocument = {
+    ...SAMPLE_RESUME,
+    template,
+    appearance,
+  };
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+
+    const resizeObserver = new ResizeObserver(([entry]) => {
+      const nextScale = entry.contentRect.width / A4_WIDTH_PX;
+      setScale((currentScale) =>
+        Math.abs(currentScale - nextScale) < 0.001
+          ? currentScale
+          : nextScale,
+      );
+    });
+
+    resizeObserver.observe(frame);
+    return () => resizeObserver.disconnect();
+  }, []);
+
   return (
     <div
-      className={`h-1.5 rounded-full bg-slate-200 ${className}`}
-      style={{ width }}
-    />
-  );
-}
-
-function SectionLines() {
-  return (
-    <div className="space-y-2">
-      <Line width="35%" className="bg-slate-400" />
-      <Line width="100%" />
-      <Line width="85%" />
-      <Line width="65%" />
-    </div>
-  );
-}
-
-export function TemplateThumbnail({ template }: TemplateThumbnailProps) {
-  return (
-    <div className="flex aspect-[210/155] w-full justify-center overflow-hidden bg-slate-100 p-4">
-      <div className="h-full w-[72%] overflow-hidden rounded-sm bg-white p-3 shadow-sm">
-        {template === "modern" && (
-          <div className="space-y-3">
-            <div className="border-b-2 border-blue-600 pb-3">
-              <Line width="65%" className="h-3 bg-slate-800" />
-              <Line width="40%" className="mt-2 bg-blue-400" />
-              <div className="mt-3 flex gap-2">
-                <Line width="25%" />
-                <Line width="25%" />
-                <Line width="25%" />
-              </div>
-            </div>
-            <SectionLines />
-            <SectionLines />
-            <SectionLines />
-          </div>
-        )}
-
-        {template === "classic" && (
-          <div className="space-y-3 font-serif">
-            <div className="border-b-2 border-slate-700 pb-3 text-center">
-              <Line width="65%" className="mx-auto h-3 bg-slate-800" />
-              <Line width="45%" className="mx-auto mt-2" />
-              <Line width="75%" className="mx-auto mt-3" />
-            </div>
-            <SectionLines />
-            <SectionLines />
-            <SectionLines />
-          </div>
-        )}
-
-        {template === "minimal" && (
-          <div className="space-y-4">
-            <div className="pb-3">
-              <Line width="70%" className="h-3 bg-slate-800" />
-              <Line width="45%" className="mt-2" />
-            </div>
-            <SectionLines />
-            <SectionLines />
-            <SectionLines />
-          </div>
-        )}
-
-        {template === "creative" && (
-          <div className="space-y-3">
-            <div className="rounded-sm bg-indigo-700 p-3">
-              <Line width="75%" className="h-3 bg-white" />
-              <Line width="45%" className="mt-2 bg-indigo-300" />
-            </div>
-            <SectionLines />
-            <SectionLines />
-            <SectionLines />
-          </div>
-        )}
-
-        {template === "executive" && (
-          <div className="space-y-3">
-            <div className="border-l-[3px] border-amber-600 py-2 pl-3">
-              <Line width="75%" className="h-3 bg-slate-800" />
-              <Line width="45%" className="mt-2" />
-              <Line width="85%" className="mt-3" />
-            </div>
-            <SectionLines />
-            <SectionLines />
-            <SectionLines />
-          </div>
-        )}
-
-        {template === "two-column" && (
-          <div className="flex h-full gap-2">
-            <div className="w-[34%] space-y-3 border-r border-slate-200 pr-2">
-              <Line width="90%" className="h-3 bg-slate-700" />
-              <Line width="80%" />
-              <SectionLines />
-              <SectionLines />
-            </div>
-            <div className="flex-1 space-y-3">
-              <Line width="80%" className="h-3 bg-slate-800" />
-              <SectionLines />
-              <SectionLines />
-              <SectionLines />
-            </div>
-          </div>
-        )}
+      ref={frameRef}
+      aria-hidden="true"
+      className="relative isolate aspect-[210/297] w-full overflow-hidden bg-muted"
+    >
+      <div
+        className="template-thumbnail-page absolute left-0 top-0 min-h-[297mm] w-[210mm] max-w-none origin-top-left shadow-md"
+        style={{
+          ...getResumeAppearanceStyles(appearance),
+          transform: `scale(${scale})`,
+        }}
+      >
+        <TemplateComponent resume={resume} />
       </div>
     </div>
   );
-}
+});

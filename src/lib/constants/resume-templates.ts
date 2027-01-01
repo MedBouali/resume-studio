@@ -1,10 +1,19 @@
 import type { ResumeTemplate } from "@/types/resume";
 
+export const RESUME_TEMPLATE_CATEGORIES = [
+  "Professional",
+  "Creative",
+  "Specialized",
+] as const;
+
+export type ResumeTemplateCategory =
+  (typeof RESUME_TEMPLATE_CATEGORIES)[number];
+
 export interface ResumeTemplateConfig {
   id: ResumeTemplate;
   name: string;
   description: string;
-  category: "Professional" | "Creative" | "Traditional";
+  category: ResumeTemplateCategory;
   recommended?: boolean;
 }
 
@@ -17,10 +26,29 @@ export const RESUME_TEMPLATES = [
     recommended: true,
   },
   {
+    id: "corporate",
+    name: "Corporate",
+    description:
+      "A confident business profile with a structured executive header.",
+    category: "Professional",
+  },
+  {
+    id: "executive",
+    name: "Executive",
+    description: "Refined presentation for senior professionals.",
+    category: "Professional",
+  },
+  {
+    id: "nordic",
+    name: "Nordic",
+    description: "Airy Scandinavian typography with quiet, considered details.",
+    category: "Professional",
+  },
+  {
     id: "classic",
     name: "Classic",
     description: "Traditional formatting for established industries.",
-    category: "Traditional",
+    category: "Professional",
   },
   {
     id: "minimal",
@@ -35,15 +63,45 @@ export const RESUME_TEMPLATES = [
     category: "Creative",
   },
   {
-    id: "executive",
-    name: "Executive",
-    description: "Refined presentation for senior professionals.",
-    category: "Professional",
+    id: "bold",
+    name: "Bold",
+    description: "A high-impact nameplate and confident, modern hierarchy.",
+    category: "Creative",
+  },
+  {
+    id: "elegant",
+    name: "Elegant",
+    description: "Refined serif typography and a graceful editorial touch.",
+    category: "Creative",
+  },
+  {
+    id: "timeline",
+    name: "Timeline",
+    description: "A visual career path that connects roles and milestones.",
+    category: "Creative",
+  },
+  {
+    id: "tech-pro",
+    name: "Tech Pro",
+    description: "Compact, code-inspired styling for technical careers.",
+    category: "Specialized",
+  },
+  {
+    id: "academic",
+    name: "Academic",
+    description: "A formal CV presentation for research and education careers.",
+    category: "Specialized",
   },
   {
     id: "two-column",
     name: "Two Column",
     description: "Compact sidebar alongside career history.",
-    category: "Professional",
+    category: "Specialized",
+  },
+  {
+    id: "professional-sidebar",
+    name: "Professional Sidebar",
+    description: "A compact profile rail paired with a clear career narrative.",
+    category: "Specialized",
   },
 ] satisfies ResumeTemplateConfig[];

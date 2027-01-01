@@ -6,6 +6,7 @@ interface ResumeSectionProps {
   data: ResumeData;
   headingColor: string;
   accentColor: string;
+  variant?: "timeline";
 }
 
 function formatDateRange(startDate: string, endDate: string) {
@@ -64,8 +65,10 @@ export function ResumeSection({
   data,
   accentColor,
   headingColor,
+  variant,
 }: ResumeSectionProps) {
   const headingProps = { accentColor, headingColor };
+  const timeline = variant === "timeline";
 
   switch (sectionId) {
     case "personal":
@@ -92,7 +95,18 @@ export function ResumeSection({
 
           <div className="space-y-4">
             {data.experience.map((item) => (
-              <article key={item.id}>
+              <article
+                key={item.id}
+                className={timeline ? "relative border-l-2 pb-1 pl-4" : ""}
+                style={timeline ? { borderColor: `${accentColor}40` } : undefined}
+              >
+                {timeline && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[5px] top-1 size-2 rounded-full"
+                    style={{ backgroundColor: accentColor }}
+                  />
+                )}
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                   <h3 className="resume-body-text font-semibold">
                     {item.position}
@@ -131,7 +145,18 @@ export function ResumeSection({
 
           <div className="space-y-4">
             {data.education.map((item) => (
-              <article key={item.id}>
+              <article
+                key={item.id}
+                className={timeline ? "relative border-l-2 pb-1 pl-4" : ""}
+                style={timeline ? { borderColor: `${accentColor}40` } : undefined}
+              >
+                {timeline && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[5px] top-1 size-2 rounded-full"
+                    style={{ backgroundColor: accentColor }}
+                  />
+                )}
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                   <h3 className="resume-body-text font-semibold">
                     {item.degree}

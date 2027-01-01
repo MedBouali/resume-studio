@@ -91,7 +91,8 @@
 
 /* Resume preview styling */
 
-.resume-page {
+.resume-page,
+.template-thumbnail-page {
   font-family: var(--resume-font-family);
   font-size: var(--resume-font-size);
   font-weight: var(--resume-font-weight);

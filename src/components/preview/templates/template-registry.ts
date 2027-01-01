@@ -8,6 +8,14 @@ import { MinimalTemplate } from "./minimal-template";
 import { CreativeTemplate } from "./creative-template";
 import { ExecutiveTemplate } from "./executive-template";
 import { TwoColumnTemplate } from "./two-column-template";
+import { NordicTemplate } from "./nordic-template";
+import { CorporateTemplate } from "./corporate-template";
+import { TechProTemplate } from "./tech-pro-template";
+import { ElegantTemplate } from "./elegant-template";
+import { BoldTemplate } from "./bold-template";
+import { AcademicTemplate } from "./academic-template";
+import { TimelineTemplate } from "./timeline-template";
+import { ProfessionalSidebarTemplate } from "./professional-sidebar-template";
 
 export const TEMPLATE_REGISTRY: Record<
   ResumeTemplate,
@@ -19,4 +27,12 @@ export const TEMPLATE_REGISTRY: Record<
   creative: CreativeTemplate,
   executive: ExecutiveTemplate,
   "two-column": TwoColumnTemplate,
+  nordic: NordicTemplate,
+  corporate: CorporateTemplate,
+  "tech-pro": TechProTemplate,
+  elegant: ElegantTemplate,
+  bold: BoldTemplate,
+  academic: AcademicTemplate,
+  timeline: TimelineTemplate,
+  "professional-sidebar": ProfessionalSidebarTemplate,
 };

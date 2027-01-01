@@ -7,7 +7,7 @@ export function TechProTemplate({ resume }: ResumeTemplateProps) {
   const personalInfo = data.personalInfo;
 
   return (
-    <div className="flex flex-col gap-5 font-mono">
+    <div className="flex flex-col gap-[var(--resume-section-spacing)]">
       {!hiddenSections.includes("personal") && (
         <header
           className="grid grid-cols-[1fr_auto] gap-x-4 border-y-2 py-5"
@@ -50,10 +50,7 @@ export function TechProTemplate({ resume }: ResumeTemplateProps) {
           </div>
         </header>
       )}
-      <div
-        className="resume-sections text-[0.95em]"
-        data-layout={appearance.columnLayout}
-      >
+      <div className="resume-sections">
         <TemplateSections resume={resume} />
       </div>
     </div>

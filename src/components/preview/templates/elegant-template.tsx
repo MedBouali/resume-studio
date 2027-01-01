@@ -7,7 +7,7 @@ export function ElegantTemplate({ resume }: ResumeTemplateProps) {
   const personalInfo = data.personalInfo;
 
   return (
-    <div className="flex flex-col gap-7 font-serif">
+    <div className="flex flex-col gap-[var(--resume-section-spacing)]">
       {!hiddenSections.includes("personal") && (
         <header className="relative flex flex-col items-center pb-6 text-center">
           <ResumeProfilePicture
@@ -51,10 +51,7 @@ export function ElegantTemplate({ resume }: ResumeTemplateProps) {
           />
         </header>
       )}
-      <div
-        className="resume-sections"
-        data-layout={appearance.columnLayout}
-      >
+      <div className="resume-sections">
         <TemplateSections resume={resume} />
       </div>
     </div>

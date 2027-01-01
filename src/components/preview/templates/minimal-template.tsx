@@ -6,7 +6,7 @@ export function MinimalTemplate({ resume }: ResumeTemplateProps) {
   const { data, appearance, hiddenSections } = resume;
 
   return (
-    <div className="flex flex-col gap-7">
+    <div className="flex flex-col gap-[var(--resume-section-spacing)]">
       {!hiddenSections.includes("personal") && (
         <header className="flex flex-col pb-3">
           <ResumeProfilePicture
@@ -15,17 +15,19 @@ export function MinimalTemplate({ resume }: ResumeTemplateProps) {
           />
 
           <h1
-            className="text-3xl font-light tracking-tight"
+            className="resume-large-text font-light tracking-tight"
             style={{ color: appearance.headingColor }}
           >
             {data.personalInfo.fullName || "Your Name"}
           </h1>
 
           {data.personalInfo.jobTitle && (
-            <p className="mt-1 text-sm">{data.personalInfo.jobTitle}</p>
+            <p className="resume-body-text mt-1">
+              {data.personalInfo.jobTitle}
+            </p>
           )}
 
-          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+          <p className="resume-small-text resume-muted-text mt-3 leading-relaxed">
             {[
               data.personalInfo.email,
               data.personalInfo.phone,
@@ -40,7 +42,7 @@ export function MinimalTemplate({ resume }: ResumeTemplateProps) {
         </header>
       )}
 
-      <div className="resume-sections" data-layout={appearance.columnLayout}>
+      <div className="resume-sections">
         <TemplateSections resume={resume} />
       </div>
     </div>

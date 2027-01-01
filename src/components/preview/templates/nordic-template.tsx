@@ -7,7 +7,7 @@ export function NordicTemplate({ resume }: ResumeTemplateProps) {
   const personalInfo = data.personalInfo;
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-[var(--resume-section-spacing)]">
       {!hiddenSections.includes("personal") && (
         <header
           className="border-y py-6"
@@ -55,10 +55,7 @@ export function NordicTemplate({ resume }: ResumeTemplateProps) {
           </div>
         </header>
       )}
-      <div
-        className="resume-sections"
-        data-layout={appearance.columnLayout}
-      >
+      <div className="resume-sections">
         <TemplateSections resume={resume} />
       </div>
     </div>

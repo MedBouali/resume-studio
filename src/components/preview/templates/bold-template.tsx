@@ -7,7 +7,7 @@ export function BoldTemplate({ resume }: ResumeTemplateProps) {
   const personalInfo = data.personalInfo;
 
   return (
-    <div className="flex flex-col gap-7">
+    <div className="flex flex-col gap-[var(--resume-section-spacing)]">
       {!hiddenSections.includes("personal") && (
         <header
           className="relative overflow-hidden p-7"
@@ -47,10 +47,7 @@ export function BoldTemplate({ resume }: ResumeTemplateProps) {
           </div>
         </header>
       )}
-      <div
-        className="resume-sections"
-        data-layout={appearance.columnLayout}
-      >
+      <div className="resume-sections">
         <TemplateSections resume={resume} />
       </div>
     </div>

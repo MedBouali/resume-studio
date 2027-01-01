@@ -32,11 +32,13 @@ const defaultPersonalInfo: PersonalInfo = {
 
 export const defaultAppearance: AppearanceSettings = {
   fontFamily: "geist",
-  fontSize: 10,
   fontWeight: "normal",
   lineHeight: 1.4,
   letterSpacing: 0,
   textTransform: "none",
+  headingFontFamily: "geist",
+  headingFontSize: 13,
+  bodyFontSize: 10,
 
   primaryColor: "#2563eb",
   secondaryColor: "#64748b",
@@ -44,16 +46,21 @@ export const defaultAppearance: AppearanceSettings = {
   headingColor: "#0f172a",
   backgroundColor: "#ffffff",
   accentColor: "#2563eb",
+  linkColor: "#2563eb",
 
   pageMargin: 18,
   sectionSpacing: 16,
-  columnLayout: "single",
+  contentWidth: 100,
   headingStyle: "default",
   dividerStyle: "line",
+  dividerThickness: 1,
+  headingSpacing: 6,
 
   profilePictureSize: 96,
   profilePictureShape: "circle",
   profilePicturePosition: "top-right",
+  profilePictureBorderWidth: 0,
+  profilePictureBorderColor: "#2563eb",
 };
 
 const defaultSectionOrder: ResumeSectionId[] = [
@@ -199,6 +206,38 @@ function updateEntry<T extends { id: string }>(
 
 function removeEntry<T extends { id: string }>(entries: T[], id: string): T[] {
   return entries.filter((entry) => entry.id !== id);
+}
+
+function migratePersistedState(
+  persistedState: unknown,
+): Pick<ResumeStore, "resume"> {
+  if (
+    typeof persistedState !== "object" ||
+    persistedState === null ||
+    !("resume" in persistedState) ||
+    typeof persistedState.resume !== "object" ||
+    persistedState.resume === null
+  ) {
+    throw new Error("Cannot migrate invalid persisted resume data.");
+  }
+
+  const resume = persistedState.resume as ResumeDocument;
+  const appearance = {
+    ...defaultAppearance,
+    ...resume.appearance,
+  } as AppearanceSettings & {
+    fontSize?: unknown;
+    columnLayout?: unknown;
+  };
+  delete appearance.fontSize;
+  delete appearance.columnLayout;
+
+  return {
+    resume: {
+      ...resume,
+      appearance,
+    },
+  };
 }
 
 function duplicateEntry<T extends { id: string }>(
@@ -770,6 +809,8 @@ export const useResumeStore = create<ResumeStore>()(
     ),
     {
       name: "resume-studio-storage",
+      version: 2,
+      migrate: migratePersistedState,
       partialize: (state) => ({
         resume: state.resume,
       }),

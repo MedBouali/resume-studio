@@ -19,15 +19,18 @@ export type FontFamily =
   | "arial"
   | "times-new-roman"
   | "inter"
-  | "roboto";
+  | "roboto"
+  | "blinker"
+  | "saira"
+  | "carlito"
+  | "courier-prime"
+  | "open-sans";
 
 export type FontWeight = "normal" | "medium" | "semibold" | "bold";
 
 export type TextTransform = "none" | "uppercase" | "lowercase" | "capitalize";
 
-export type ColumnLayout = "single" | "two-column";
-
-export type HeadingStyle = "default" | "uppercase" | "underline";
+export type HeadingStyle = "default" | "none" | "uppercase" | "underline";
 
 export type DividerStyle = "none" | "line" | "dashed";
 
@@ -126,11 +129,13 @@ export interface ResumeData {
 
 export interface AppearanceSettings {
   fontFamily: FontFamily;
-  fontSize: number;
   fontWeight: FontWeight;
   lineHeight: number;
   letterSpacing: number;
   textTransform: TextTransform;
+  headingFontFamily: FontFamily;
+  headingFontSize: number;
+  bodyFontSize: number;
 
   primaryColor: string;
   secondaryColor: string;
@@ -138,16 +143,21 @@ export interface AppearanceSettings {
   headingColor: string;
   backgroundColor: string;
   accentColor: string;
+  linkColor: string;
 
   pageMargin: number;
   sectionSpacing: number;
-  columnLayout: ColumnLayout;
+  contentWidth: number;
   headingStyle: HeadingStyle;
   dividerStyle: DividerStyle;
+  dividerThickness: number;
+  headingSpacing: number;
 
   profilePictureSize: number;
   profilePictureShape: ProfilePictureShape;
   profilePicturePosition: ProfilePicturePosition;
+  profilePictureBorderWidth: number;
+  profilePictureBorderColor: string;
 }
 
 export interface ResumeDocument {

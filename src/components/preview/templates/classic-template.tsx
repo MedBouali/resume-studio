@@ -6,7 +6,7 @@ export function ClassicTemplate({ resume }: ResumeTemplateProps) {
   const { data, appearance, hiddenSections } = resume;
 
   return (
-    <div className="flex flex-col gap-5 font-serif">
+    <div className="flex flex-col gap-[var(--resume-section-spacing)]">
       {!hiddenSections.includes("personal") && (
         <header
           className="flex flex-col border-b-2 pb-4 text-center"
@@ -18,19 +18,19 @@ export function ClassicTemplate({ resume }: ResumeTemplateProps) {
           />
 
           <h1
-            className="text-3xl font-bold uppercase tracking-wide"
+            className="resume-large-text font-bold uppercase tracking-wide"
             style={{ color: appearance.headingColor }}
           >
             {data.personalInfo.fullName || "Your Name"}
           </h1>
 
           {data.personalInfo.jobTitle && (
-            <p className="mt-2 text-base italic">
+            <p className="resume-body-text mt-2 italic">
               {data.personalInfo.jobTitle}
             </p>
           )}
 
-          <div className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs">
+          <div className="resume-small-text mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1">
             {[
               data.personalInfo.email,
               data.personalInfo.phone,
@@ -46,7 +46,7 @@ export function ClassicTemplate({ resume }: ResumeTemplateProps) {
         </header>
       )}
 
-      <div className="resume-sections" data-layout={appearance.columnLayout}>
+      <div className="resume-sections">
         <TemplateSections resume={resume} />
       </div>
     </div>

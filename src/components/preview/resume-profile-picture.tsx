@@ -3,7 +3,11 @@ import type { AppearanceSettings, PersonalInfo } from "@/types/resume";
 
 type ProfilePictureSettings = Pick<
   AppearanceSettings,
-  "profilePictureSize" | "profilePictureShape" | "profilePicturePosition"
+  | "profilePictureSize"
+  | "profilePictureShape"
+  | "profilePicturePosition"
+  | "profilePictureBorderWidth"
+  | "profilePictureBorderColor"
 >;
 
 interface ResumeProfilePictureProps {

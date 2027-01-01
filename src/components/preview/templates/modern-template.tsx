@@ -6,7 +6,7 @@ export function ModernTemplate({ resume }: ResumeTemplateProps) {
   const { data, appearance, hiddenSections } = resume;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-[var(--resume-section-spacing)]">
       {!hiddenSections.includes("personal") && (
         <ResumeHeader
           personalInfo={data.personalInfo}
@@ -16,7 +16,7 @@ export function ModernTemplate({ resume }: ResumeTemplateProps) {
         />
       )}
 
-      <div className="resume-sections" data-layout={appearance.columnLayout}>
+      <div className="resume-sections">
         <TemplateSections resume={resume} />
       </div>
     </div>

@@ -7,7 +7,11 @@ interface ResumeHeaderProps {
   accentColor: string;
   appearance: Pick<
     AppearanceSettings,
-    "profilePictureSize" | "profilePictureShape" | "profilePicturePosition"
+    | "profilePictureSize"
+    | "profilePictureShape"
+    | "profilePicturePosition"
+    | "profilePictureBorderWidth"
+    | "profilePictureBorderColor"
   >;
 }
 

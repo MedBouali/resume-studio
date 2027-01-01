@@ -6,7 +6,7 @@ export function ExecutiveTemplate({ resume }: ResumeTemplateProps) {
   const { data, appearance, hiddenSections } = resume;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-[var(--resume-section-spacing)]">
       {!hiddenSections.includes("personal") && (
         <header
           className="flex flex-col border-l-4 py-2 pl-5"
@@ -18,7 +18,7 @@ export function ExecutiveTemplate({ resume }: ResumeTemplateProps) {
           />
 
           <h1
-            className="text-3xl font-bold tracking-tight"
+            className="resume-large-text font-bold tracking-tight"
             style={{ color: appearance.headingColor }}
           >
             {data.personalInfo.fullName || "Your Name"}
@@ -26,14 +26,14 @@ export function ExecutiveTemplate({ resume }: ResumeTemplateProps) {
 
           {data.personalInfo.jobTitle && (
             <p
-              className="mt-1 text-base font-medium"
+              className="resume-body-text mt-1 font-medium"
               style={{ color: appearance.accentColor }}
             >
               {data.personalInfo.jobTitle}
             </p>
           )}
 
-          <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
+          <div className="resume-small-text resume-muted-text mt-3 flex flex-wrap gap-x-3 gap-y-1">
             {[
               data.personalInfo.email,
               data.personalInfo.phone,
@@ -50,7 +50,7 @@ export function ExecutiveTemplate({ resume }: ResumeTemplateProps) {
         </header>
       )}
 
-      <div className="resume-sections" data-layout={appearance.columnLayout}>
+      <div className="resume-sections">
         <TemplateSections resume={resume} />
       </div>
     </div>

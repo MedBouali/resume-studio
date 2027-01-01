@@ -10,9 +10,9 @@ export function ProfessionalSidebarTemplate({
   const personalInfo = data.personalInfo;
 
   return (
-    <div className="grid grid-cols-[minmax(0,0.78fr)_minmax(0,1.55fr)] gap-6">
+    <div className="grid grid-cols-[minmax(0,0.78fr)_minmax(0,1.55fr)] gap-[var(--resume-section-spacing)]">
       <aside
-        className="flex min-w-0 flex-col gap-6 border-r pr-4"
+        className="flex min-w-0 flex-col gap-[var(--resume-section-spacing)] border-r pr-4"
         style={{ borderColor: appearance.accentColor }}
       >
         {!hiddenSections.includes("personal") && (
@@ -51,17 +51,11 @@ export function ProfessionalSidebarTemplate({
             </div>
           </header>
         )}
-        <div
-          className="resume-sections"
-          data-layout={appearance.columnLayout}
-        >
+        <div className="resume-sections">
           <TemplateSections resume={resume} sections={SIDEBAR_SECTIONS} />
         </div>
       </aside>
-      <main
-        className="resume-sections min-w-0"
-        data-layout={appearance.columnLayout}
-      >
+      <main className="resume-sections min-w-0">
         <TemplateSections resume={resume} sections={MAIN_SECTIONS} />
       </main>
     </div>

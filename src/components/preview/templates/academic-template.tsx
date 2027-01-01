@@ -7,7 +7,7 @@ export function AcademicTemplate({ resume }: ResumeTemplateProps) {
   const personalInfo = data.personalInfo;
 
   return (
-    <div className="flex flex-col gap-6 font-serif">
+    <div className="flex flex-col gap-[var(--resume-section-spacing)]">
       {!hiddenSections.includes("personal") && (
         <header
           className="grid grid-cols-[1fr_auto] gap-x-4 border-b pb-5"
@@ -52,10 +52,7 @@ export function AcademicTemplate({ resume }: ResumeTemplateProps) {
           </div>
         </header>
       )}
-      <div
-        className="resume-sections"
-        data-layout={appearance.columnLayout}
-      >
+      <div className="resume-sections">
         <TemplateSections resume={resume} />
       </div>
     </div>

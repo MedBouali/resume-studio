@@ -47,7 +47,7 @@ function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <h2
-      className="resume-heading mb-3 border-b pb-1 resume-body-text font-bold"
+      className="resume-heading border-b pb-1 resume-body-text font-bold"
       style={{
         color: headingColor,
         borderColor: accentColor,
@@ -253,7 +253,6 @@ export function ResumeSection({
                     target="_blank"
                     rel="noreferrer"
                     className="resume-small-text underline"
-                    style={{ color: accentColor }}
                   >
                     Project link
                   </a>
@@ -305,7 +304,6 @@ export function ResumeSection({
                     target="_blank"
                     rel="noreferrer"
                     className="resume-small-text underline"
-                    style={{ color: accentColor }}
                   >
                     View credential
                   </a>

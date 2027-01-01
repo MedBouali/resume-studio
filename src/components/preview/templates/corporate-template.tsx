@@ -7,7 +7,7 @@ export function CorporateTemplate({ resume }: ResumeTemplateProps) {
   const personalInfo = data.personalInfo;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-[var(--resume-section-spacing)]">
       {!hiddenSections.includes("personal") && (
         <header
           className="flex flex-col gap-1 p-6"
@@ -20,7 +20,7 @@ export function CorporateTemplate({ resume }: ResumeTemplateProps) {
             personalInfo={personalInfo}
             appearance={appearance}
           />
-          <p className="text-[0.68em] font-semibold uppercase tracking-[0.22em] opacity-70">
+          <p className="resume-small-text font-semibold uppercase tracking-[0.22em] opacity-70">
             Professional Profile
           </p>
           <h1 className="resume-large-text mt-1 font-bold tracking-tight">
@@ -50,10 +50,7 @@ export function CorporateTemplate({ resume }: ResumeTemplateProps) {
           </div>
         </header>
       )}
-      <div
-        className="resume-sections"
-        data-layout={appearance.columnLayout}
-      >
+      <div className="resume-sections">
         <TemplateSections resume={resume} />
       </div>
     </div>

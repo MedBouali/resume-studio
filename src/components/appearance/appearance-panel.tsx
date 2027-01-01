@@ -330,6 +330,7 @@ export function AppearancePanel() {
           options={[
             { label: "Circle", value: "circle" },
             { label: "Square", value: "square" },
+            { label: "Rounded square", value: "rounded-square" },
           ]}
           onChange={(value) => update("profilePictureShape", value)}
         />

@@ -1,5 +1,6 @@
 import type { ResumeTemplateProps } from "./template-types";
 import { TemplateSections } from "./template-sections";
+import { ResumeProfilePicture } from "../resume-profile-picture";
 
 export function CreativeTemplate({ resume }: ResumeTemplateProps) {
   const { data, appearance, hiddenSections } = resume;
@@ -8,7 +9,7 @@ export function CreativeTemplate({ resume }: ResumeTemplateProps) {
     <div className="flex flex-col gap-6">
       {!hiddenSections.includes("personal") && (
         <header
-          className="rounded-xl p-6"
+          className="flex flex-col rounded-xl p-6"
           style={{
             backgroundColor: appearance.primaryColor,
             color: appearance.backgroundColor,
@@ -17,6 +18,11 @@ export function CreativeTemplate({ resume }: ResumeTemplateProps) {
           <div
             className="mb-3 h-1 w-14 rounded-full"
             style={{ backgroundColor: appearance.accentColor }}
+          />
+
+          <ResumeProfilePicture
+            personalInfo={data.personalInfo}
+            appearance={appearance}
           />
 
           <h1 className="text-3xl font-bold">

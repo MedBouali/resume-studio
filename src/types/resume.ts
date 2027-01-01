@@ -23,7 +23,7 @@ export type HeadingStyle = "default" | "uppercase" | "underline";
 
 export type DividerStyle = "none" | "line" | "dashed";
 
-export type ProfilePictureShape = "circle" | "square";
+export type ProfilePictureShape = "circle" | "square" | "rounded-square";
 
 export type ProfilePicturePosition = "top-left" | "top-center" | "top-right";
 

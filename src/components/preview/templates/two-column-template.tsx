@@ -13,6 +13,7 @@ export function TwoColumnTemplate({ resume }: ResumeTemplateProps) {
           personalInfo={data.personalInfo}
           headingColor={appearance.headingColor}
           accentColor={appearance.accentColor}
+          appearance={appearance}
         />
       )}
 

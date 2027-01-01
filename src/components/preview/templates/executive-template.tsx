@@ -1,5 +1,6 @@
 import type { ResumeTemplateProps } from "./template-types";
 import { TemplateSections } from "./template-sections";
+import { ResumeProfilePicture } from "../resume-profile-picture";
 
 export function ExecutiveTemplate({ resume }: ResumeTemplateProps) {
   const { data, appearance, hiddenSections } = resume;
@@ -8,9 +9,14 @@ export function ExecutiveTemplate({ resume }: ResumeTemplateProps) {
     <div className="flex flex-col gap-6">
       {!hiddenSections.includes("personal") && (
         <header
-          className="border-l-4 py-2 pl-5"
+          className="flex flex-col border-l-4 py-2 pl-5"
           style={{ borderColor: appearance.accentColor }}
         >
+          <ResumeProfilePicture
+            personalInfo={data.personalInfo}
+            appearance={appearance}
+          />
+
           <h1
             className="text-3xl font-bold tracking-tight"
             style={{ color: appearance.headingColor }}

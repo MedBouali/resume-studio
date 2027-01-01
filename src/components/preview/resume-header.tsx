@@ -1,15 +1,21 @@
-import type { PersonalInfo } from "@/types/resume";
+import type { AppearanceSettings, PersonalInfo } from "@/types/resume";
+import { ResumeProfilePicture } from "./resume-profile-picture";
 
 interface ResumeHeaderProps {
   personalInfo: PersonalInfo;
   headingColor: string;
   accentColor: string;
+  appearance: Pick<
+    AppearanceSettings,
+    "profilePictureSize" | "profilePictureShape" | "profilePicturePosition"
+  >;
 }
 
 export function ResumeHeader({
   personalInfo,
   headingColor,
   accentColor,
+  appearance,
 }: ResumeHeaderProps) {
   const {
     fullName,
@@ -32,9 +38,17 @@ export function ResumeHeader({
   ].filter(Boolean);
 
   return (
-    <header className="border-b pb-5" style={{ borderColor: accentColor }}>
+    <header
+      className="flex flex-col border-b pb-5"
+      style={{ borderColor: accentColor }}
+    >
+      <ResumeProfilePicture
+        personalInfo={personalInfo}
+        appearance={appearance}
+      />
+
       <h1
-        className="resume-large-text font-bold tracking-tight"
+        className="resume-large-text font-bold"
         style={{ color: headingColor }}
       >
         {fullName || "Your Name"}
@@ -50,7 +64,7 @@ export function ResumeHeader({
       )}
 
       {contactItems.length > 0 && (
-        <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 resume-small-text resume-muted-text">
+        <div className="resume-small-text resume-muted-text mt-3 flex flex-wrap gap-x-3 gap-y-1">
           {email && <span>{email}</span>}
           {phone && <span>{phone}</span>}
           {location && <span>{location}</span>}

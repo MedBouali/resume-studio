@@ -3,7 +3,7 @@ import { EditorWorkspace } from "@/components/editor/editor-workspace";
 
 export default function HomePage() {
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex h-screen flex-col overflow-hidden">
       <EditorHeader />
       <EditorWorkspace />
     </div>

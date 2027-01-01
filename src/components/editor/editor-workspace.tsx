@@ -19,8 +19,8 @@ export function EditorWorkspace() {
   } = useEditorWorkspace();
 
   return (
-    <main className="flex min-h-0 flex-1 flex-col">
-      <div className="border-b border-border bg-card px-4 py-2 lg:hidden">
+    <main className="flex min-h-0 flex-1 flex-col overflow-hidden">
+      <div className="shrink-0 border-b border-border bg-card px-4 py-2 lg:hidden">
         <div className="grid grid-cols-2 gap-1 rounded-lg bg-muted p-1">
           <Button
             type="button"
@@ -54,30 +54,33 @@ export function EditorWorkspace() {
         </div>
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[250px_minmax(280px,1fr)_minmax(400px,45%)]">
-        <div
-          className={`min-h-0 ${
-            mobileView === "editor" ? "block" : "hidden"
-          } lg:block`}
-        >
+      <div className="grid min-h-0 flex-1 grid-cols-1 overflow-hidden lg:grid-cols-[250px_minmax(280px,1fr)_minmax(400px,45%)]">
+        {/* Sidebar */}
+        <div className="hidden min-h-0 overflow-y-auto lg:block">
           <EditorSidebar
             activeSection={activeSection}
             onSectionChange={setActiveSection}
           />
         </div>
 
+        {/* Editor */}
         <div
-          className={`min-h-0 bg-card p-4 lg:p-6 ${
-            mobileView === "editor" ? "block" : "hidden"
-          } lg:block`}
+          className={cn(
+            "min-h-0 bg-card p-4 overflow-y-auto lg:p-6",
+            mobileView === "editor" ? "block" : "hidden",
+            "lg:block",
+          )}
         >
           {currentSection && <EditorPanel section={currentSection} />}
         </div>
 
+        {/* Preview */}
         <div
-          className={`min-h-0 ${
-            mobileView === "preview" ? "block" : "hidden"
-          } lg:block`}
+          className={cn(
+            "min-h-0 overflow-y-auto",
+            mobileView === "preview" ? "block" : "hidden",
+            "lg:block",
+          )}
         >
           <ResumePreview />
         </div>

@@ -1,5 +1,8 @@
 "use client";
 
+import { useState } from "react";
+import Image from "next/image";
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type UseFormRegisterReturn } from "react-hook-form";
 
@@ -11,6 +14,7 @@ import {
 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Button } from "../ui/button";
 
 interface FieldProps {
   id: string;
@@ -54,6 +58,120 @@ function FormField({
   );
 }
 
+interface ProfilePictureFieldProps {
+  value: string | null;
+  onChange: (value: string | null) => void;
+}
+
+function ProfilePictureField({ value, onChange }: ProfilePictureFieldProps) {
+  const [error, setError] = useState<string | null>(null);
+
+  function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+
+    event.target.value = "";
+
+    if (!file) return;
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+    const maxSize = 2 * 1024 * 1024; // 2 MB
+
+    if (!allowedTypes.includes(file.type)) {
+      setError("Please choose a JPEG, PNG, or WebP image.");
+      return;
+    }
+
+    if (file.size > maxSize) {
+      setError("The image must be smaller than 2 MB.");
+      return;
+    }
+
+    setError(null);
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        onChange(reader.result);
+      } else {
+        setError("Unable to read this image. Please try another file.");
+      }
+    };
+
+    reader.onerror = () => {
+      setError("Unable to read this image. Please try again.");
+    };
+
+    reader.readAsDataURL(file);
+  }
+
+  return (
+    <div className="space-y-3 mb-8">
+      <Label htmlFor="profile-picture-upload">Profile picture</Label>
+
+      <div className="flex items-center gap-4">
+        {value ? (
+          <Image
+            src={value}
+            alt="Profile picture preview"
+            width={72}
+            height={72}
+            unoptimized
+            className="size-[72px] rounded-[min(var(--radius-md),10px)] border border-border object-cover"
+          />
+        ) : (
+          <div className="flex size-[72px] items-center justify-center rounded-[min(var(--radius-md),10px)] border border-border bg-background text-xs text-muted-foreground">
+            No image
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            id="profile-picture-upload"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={handleFileChange}
+            className="sr-only"
+          />
+
+          <Button
+            variant="outline"
+            size={"sm"}
+            onClick={() =>
+              document.getElementById("profile-picture-upload")?.click()
+            }
+          >
+            {value ? "Change picture" : "Upload picture"}
+          </Button>
+
+          {value && (
+            <Button
+              variant="destructive"
+              size={"sm"}
+              onClick={() => {
+                onChange(null);
+                setError(null);
+              }}
+            >
+              Remove
+            </Button>
+          )}
+        </div>
+      </div>
+
+      <p className="text-xs text-muted-foreground">
+        JPEG, PNG, or WebP. Maximum file size: 2 MB.
+      </p>
+
+      {error && (
+        <p className="text-sm text-destructive" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
 export function PersonalInfoForm() {
   const personalInfo = useResumeStore(
     (state) => state.resume.data.personalInfo,
@@ -78,6 +196,11 @@ export function PersonalInfoForm() {
       noValidate
       onSubmit={handleSubmit(() => undefined)}
     >
+      <ProfilePictureField
+        value={personalInfo.profilePicture}
+        onChange={(value) => updatePersonalInfo({ profilePicture: value })}
+      />
+
       <div className="grid gap-5 sm:grid-cols-2">
         <FormField
           id="fullName"

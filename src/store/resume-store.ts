@@ -1,6 +1,7 @@
 "use client";
 
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 import type {
   AdditionalInfo,
@@ -90,8 +91,13 @@ function createEmptyResume(id = "resume-default"): ResumeDocument {
 
 type NewEntry<T extends { id: string }> = Omit<T, "id">;
 
+type SaveStatus = "saved" | "saving" | "unsaved" | "error";
+
 interface ResumeStore {
   resume: ResumeDocument;
+
+  saveStatus: SaveStatus;
+  setSaveStatus: (status: SaveStatus) => void;
 
   // Resume metadata
   setResumeName: (name: string) => void;
@@ -177,408 +183,429 @@ function removeEntry<T extends { id: string }>(entries: T[], id: string): T[] {
   return entries.filter((entry) => entry.id !== id);
 }
 
-export const useResumeStore = create<ResumeStore>()((set) => ({
-  resume: createEmptyResume(),
+export const useResumeStore = create<ResumeStore>()(
+  persist(
+    (set) => ({
+      resume: createEmptyResume(),
+      saveStatus: "unsaved",
 
-  // Resume metadata
-  setResumeName: (name) =>
-    set((state) => ({
-      resume: { ...state.resume, name },
-    })),
+      setSaveStatus: (status) => set({ saveStatus: status }),
 
-  setTemplate: (template) =>
-    set((state) => ({
-      resume: { ...state.resume, template },
-    })),
+      // Resume metadata
+      setResumeName: (name) =>
+        set((state) => ({
+          resume: { ...state.resume, name },
+        })),
 
-  // Personal information and summary
-  updatePersonalInfo: (updates) =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        data: {
-          ...state.resume.data,
-          personalInfo: {
-            ...state.resume.data.personalInfo,
-            ...updates,
+      setTemplate: (template) =>
+        set((state) => ({
+          resume: { ...state.resume, template },
+        })),
+
+      // Personal information and summary
+      updatePersonalInfo: (updates) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: {
+              ...state.resume.data,
+              personalInfo: {
+                ...state.resume.data.personalInfo,
+                ...updates,
+              },
+            },
           },
-        },
-      },
-    })),
+        })),
 
-  updateSummary: (summary) =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        data: { ...state.resume.data, summary },
-      },
-    })),
-
-  // Work experience
-  addExperience: (entry) =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        data: {
-          ...state.resume.data,
-          experience: [
-            ...state.resume.data.experience,
-            createEntry<WorkExperience>(
-              {
-                company: "",
-                position: "",
-                location: "",
-                startDate: "",
-                endDate: "",
-                isCurrent: false,
-                description: "",
-              },
-              entry,
-            ),
-          ],
-        },
-      },
-    })),
-
-  updateExperience: (id, updates) =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        data: {
-          ...state.resume.data,
-          experience: updateEntry(state.resume.data.experience, id, updates),
-        },
-      },
-    })),
-
-  removeExperience: (id) =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        data: {
-          ...state.resume.data,
-          experience: removeEntry(state.resume.data.experience, id),
-        },
-      },
-    })),
-
-  // Education
-  addEducation: (entry) =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        data: {
-          ...state.resume.data,
-          education: [
-            ...state.resume.data.education,
-            createEntry<Education>(
-              {
-                institution: "",
-                degree: "",
-                fieldOfStudy: "",
-                location: "",
-                startDate: "",
-                endDate: "",
-                isCurrent: false,
-                description: "",
-              },
-              entry,
-            ),
-          ],
-        },
-      },
-    })),
-
-  updateEducation: (id, updates) =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        data: {
-          ...state.resume.data,
-          education: updateEntry(state.resume.data.education, id, updates),
-        },
-      },
-    })),
-
-  removeEducation: (id) =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        data: {
-          ...state.resume.data,
-          education: removeEntry(state.resume.data.education, id),
-        },
-      },
-    })),
-
-  // Skills
-  setSkills: (skills) =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        data: { ...state.resume.data, skills },
-      },
-    })),
-
-  addSkill: (skill) =>
-    set((state) => {
-      const normalizedSkill = skill.trim();
-
-      if (
-        !normalizedSkill ||
-        state.resume.data.skills.some(
-          (existing) =>
-            existing.toLowerCase() === normalizedSkill.toLowerCase(),
-        )
-      ) {
-        return state;
-      }
-
-      return {
-        resume: {
-          ...state.resume,
-          data: {
-            ...state.resume.data,
-            skills: [...state.resume.data.skills, normalizedSkill],
+      updateSummary: (summary) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: { ...state.resume.data, summary },
           },
-        },
-      };
-    }),
+        })),
 
-  removeSkill: (skill) =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        data: {
-          ...state.resume.data,
-          skills: state.resume.data.skills.filter(
-            (existing) => existing !== skill,
-          ),
-        },
-      },
-    })),
+      // Work experience
+      addExperience: (entry) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: {
+              ...state.resume.data,
+              experience: [
+                ...state.resume.data.experience,
+                createEntry<WorkExperience>(
+                  {
+                    company: "",
+                    position: "",
+                    location: "",
+                    startDate: "",
+                    endDate: "",
+                    isCurrent: false,
+                    description: "",
+                  },
+                  entry,
+                ),
+              ],
+            },
+          },
+        })),
 
-  // Languages
-  addLanguage: (entry) =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        data: {
-          ...state.resume.data,
-          languages: [
-            ...state.resume.data.languages,
-            createEntry<ResumeLanguage>({ name: "", proficiency: "" }, entry),
-          ],
-        },
-      },
-    })),
+      updateExperience: (id, updates) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: {
+              ...state.resume.data,
+              experience: updateEntry(
+                state.resume.data.experience,
+                id,
+                updates,
+              ),
+            },
+          },
+        })),
 
-  updateLanguage: (id, updates) =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        data: {
-          ...state.resume.data,
-          languages: updateEntry(state.resume.data.languages, id, updates),
-        },
-      },
-    })),
+      removeExperience: (id) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: {
+              ...state.resume.data,
+              experience: removeEntry(state.resume.data.experience, id),
+            },
+          },
+        })),
 
-  removeLanguage: (id) =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        data: {
-          ...state.resume.data,
-          languages: removeEntry(state.resume.data.languages, id),
-        },
-      },
-    })),
+      // Education
+      addEducation: (entry) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: {
+              ...state.resume.data,
+              education: [
+                ...state.resume.data.education,
+                createEntry<Education>(
+                  {
+                    institution: "",
+                    degree: "",
+                    fieldOfStudy: "",
+                    location: "",
+                    startDate: "",
+                    endDate: "",
+                    isCurrent: false,
+                    description: "",
+                  },
+                  entry,
+                ),
+              ],
+            },
+          },
+        })),
 
-  // Projects
-  addProject: (entry) =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        data: {
-          ...state.resume.data,
-          projects: [
-            ...state.resume.data.projects,
-            createEntry<ResumeProject>(
-              {
-                name: "",
-                role: "",
-                url: "",
-                startDate: "",
-                endDate: "",
-                description: "",
+      updateEducation: (id, updates) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: {
+              ...state.resume.data,
+              education: updateEntry(state.resume.data.education, id, updates),
+            },
+          },
+        })),
+
+      removeEducation: (id) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: {
+              ...state.resume.data,
+              education: removeEntry(state.resume.data.education, id),
+            },
+          },
+        })),
+
+      // Skills
+      setSkills: (skills) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: { ...state.resume.data, skills },
+          },
+        })),
+
+      addSkill: (skill) =>
+        set((state) => {
+          const normalizedSkill = skill.trim();
+
+          if (
+            !normalizedSkill ||
+            state.resume.data.skills.some(
+              (existing) =>
+                existing.toLowerCase() === normalizedSkill.toLowerCase(),
+            )
+          ) {
+            return state;
+          }
+
+          return {
+            resume: {
+              ...state.resume,
+              data: {
+                ...state.resume.data,
+                skills: [...state.resume.data.skills, normalizedSkill],
               },
-              entry,
-            ),
-          ],
-        },
-      },
-    })),
+            },
+          };
+        }),
 
-  updateProject: (id, updates) =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        data: {
-          ...state.resume.data,
-          projects: updateEntry(state.resume.data.projects, id, updates),
-        },
-      },
-    })),
+      removeSkill: (skill) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: {
+              ...state.resume.data,
+              skills: state.resume.data.skills.filter(
+                (existing) => existing !== skill,
+              ),
+            },
+          },
+        })),
 
-  removeProject: (id) =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        data: {
-          ...state.resume.data,
-          projects: removeEntry(state.resume.data.projects, id),
-        },
-      },
-    })),
+      // Languages
+      addLanguage: (entry) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: {
+              ...state.resume.data,
+              languages: [
+                ...state.resume.data.languages,
+                createEntry<ResumeLanguage>(
+                  { name: "", proficiency: "" },
+                  entry,
+                ),
+              ],
+            },
+          },
+        })),
 
-  // Certifications
-  addCertification: (entry) =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        data: {
-          ...state.resume.data,
-          certifications: [
-            ...state.resume.data.certifications,
-            createEntry<Certification>(
-              {
-                name: "",
-                issuer: "",
-                issueDate: "",
-                expirationDate: "",
-                credentialUrl: "",
-              },
-              entry,
-            ),
-          ],
-        },
-      },
-    })),
+      updateLanguage: (id, updates) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: {
+              ...state.resume.data,
+              languages: updateEntry(state.resume.data.languages, id, updates),
+            },
+          },
+        })),
 
-  updateCertification: (id, updates) =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        data: {
-          ...state.resume.data,
-          certifications: updateEntry(
-            state.resume.data.certifications,
-            id,
-            updates,
-          ),
-        },
-      },
-    })),
+      removeLanguage: (id) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: {
+              ...state.resume.data,
+              languages: removeEntry(state.resume.data.languages, id),
+            },
+          },
+        })),
 
-  removeCertification: (id) =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        data: {
-          ...state.resume.data,
-          certifications: removeEntry(state.resume.data.certifications, id),
-        },
-      },
-    })),
+      // Projects
+      addProject: (entry) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: {
+              ...state.resume.data,
+              projects: [
+                ...state.resume.data.projects,
+                createEntry<ResumeProject>(
+                  {
+                    name: "",
+                    role: "",
+                    url: "",
+                    startDate: "",
+                    endDate: "",
+                    description: "",
+                  },
+                  entry,
+                ),
+              ],
+            },
+          },
+        })),
 
-  // Additional information
-  addAdditionalInfo: (entry) =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        data: {
-          ...state.resume.data,
-          additionalInfo: [
-            ...state.resume.data.additionalInfo,
-            createEntry<AdditionalInfo>({ title: "", content: "" }, entry),
-          ],
-        },
-      },
-    })),
+      updateProject: (id, updates) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: {
+              ...state.resume.data,
+              projects: updateEntry(state.resume.data.projects, id, updates),
+            },
+          },
+        })),
 
-  updateAdditionalInfo: (id, updates) =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        data: {
-          ...state.resume.data,
-          additionalInfo: updateEntry(
-            state.resume.data.additionalInfo,
-            id,
-            updates,
-          ),
-        },
-      },
-    })),
+      removeProject: (id) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: {
+              ...state.resume.data,
+              projects: removeEntry(state.resume.data.projects, id),
+            },
+          },
+        })),
 
-  removeAdditionalInfo: (id) =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        data: {
-          ...state.resume.data,
-          additionalInfo: removeEntry(state.resume.data.additionalInfo, id),
-        },
-      },
-    })),
+      // Certifications
+      addCertification: (entry) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: {
+              ...state.resume.data,
+              certifications: [
+                ...state.resume.data.certifications,
+                createEntry<Certification>(
+                  {
+                    name: "",
+                    issuer: "",
+                    issueDate: "",
+                    expirationDate: "",
+                    credentialUrl: "",
+                  },
+                  entry,
+                ),
+              ],
+            },
+          },
+        })),
 
-  // Appearance
-  updateAppearance: (updates) =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        appearance: {
-          ...state.resume.appearance,
-          ...updates,
-        },
-      },
-    })),
+      updateCertification: (id, updates) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: {
+              ...state.resume.data,
+              certifications: updateEntry(
+                state.resume.data.certifications,
+                id,
+                updates,
+              ),
+            },
+          },
+        })),
 
-  resetAppearance: () =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        appearance: { ...defaultAppearance },
-      },
-    })),
+      removeCertification: (id) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: {
+              ...state.resume.data,
+              certifications: removeEntry(state.resume.data.certifications, id),
+            },
+          },
+        })),
 
-  // Section visibility and ordering
-  toggleSectionVisibility: (section) =>
-    set((state) => {
-      const isHidden = state.resume.hiddenSections.includes(section);
+      // Additional information
+      addAdditionalInfo: (entry) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: {
+              ...state.resume.data,
+              additionalInfo: [
+                ...state.resume.data.additionalInfo,
+                createEntry<AdditionalInfo>({ title: "", content: "" }, entry),
+              ],
+            },
+          },
+        })),
 
-      return {
-        resume: {
-          ...state.resume,
-          hiddenSections: isHidden
-            ? state.resume.hiddenSections.filter((item) => item !== section)
-            : [...state.resume.hiddenSections, section],
-        },
-      };
+      updateAdditionalInfo: (id, updates) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: {
+              ...state.resume.data,
+              additionalInfo: updateEntry(
+                state.resume.data.additionalInfo,
+                id,
+                updates,
+              ),
+            },
+          },
+        })),
+
+      removeAdditionalInfo: (id) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            data: {
+              ...state.resume.data,
+              additionalInfo: removeEntry(state.resume.data.additionalInfo, id),
+            },
+          },
+        })),
+
+      // Appearance
+      updateAppearance: (updates) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            appearance: {
+              ...state.resume.appearance,
+              ...updates,
+            },
+          },
+        })),
+
+      resetAppearance: () =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            appearance: { ...defaultAppearance },
+          },
+        })),
+
+      // Section visibility and ordering
+      toggleSectionVisibility: (section) =>
+        set((state) => {
+          const isHidden = state.resume.hiddenSections.includes(section);
+
+          return {
+            resume: {
+              ...state.resume,
+              hiddenSections: isHidden
+                ? state.resume.hiddenSections.filter((item) => item !== section)
+                : [...state.resume.hiddenSections, section],
+            },
+          };
+        }),
+
+      reorderSections: (sections) =>
+        set((state) => ({
+          resume: {
+            ...state.resume,
+            sectionOrder: sections,
+          },
+        })),
+
+      // General
+      resetResume: () =>
+        set(() => ({
+          resume: createEmptyResume(createId()),
+        })),
     }),
-
-  reorderSections: (sections) =>
-    set((state) => ({
-      resume: {
-        ...state.resume,
-        sectionOrder: sections,
-      },
-    })),
-
-  // General
-  resetResume: () =>
-    set(() => ({
-      resume: createEmptyResume(createId()),
-    })),
-}));
+    {
+      name: "resume-studio-storage",
+      partialize: (state) => ({
+        resume: state.resume,
+      }),
+      skipHydration: true,
+    },
+  ),
+);

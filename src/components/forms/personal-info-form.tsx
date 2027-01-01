@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -183,12 +183,32 @@ export function PersonalInfoForm() {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<PersonalInfoFormValues>({
     resolver: zodResolver(personalInfoSchema),
     defaultValues: personalInfo,
     mode: "onBlur",
   });
+
+  useEffect(() => {
+    function syncFormWithStore() {
+      const latestPersonalInfo =
+        useResumeStore.getState().resume.data.personalInfo;
+
+      reset(latestPersonalInfo);
+    }
+
+    if (useResumeStore.persist.hasHydrated()) {
+      syncFormWithStore();
+      return;
+    }
+
+    const unsubscribe =
+      useResumeStore.persist.onFinishHydration(syncFormWithStore);
+
+    return unsubscribe;
+  }, [reset]);
 
   return (
     <form

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter, Roboto } from "next/font/google";
 
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { ResumePersistenceProvider } from "@/components/providers/resume-persistence-provider";
 
 import "./globals.css";
 
@@ -50,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <ResumePersistenceProvider>{children}</ResumePersistenceProvider>
         </ThemeProvider>
       </body>
     </html>

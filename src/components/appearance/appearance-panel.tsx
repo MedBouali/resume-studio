@@ -140,14 +140,7 @@ export function AppearancePanel() {
 
   return (
     <div className="space-y-8">
-      <div className="flex items-center justify-between gap-4">
-        <div>
-          <h2 className="text-base font-semibold">Appearance</h2>
-          <p className="text-sm text-muted-foreground">
-            Customize the look and feel of your resume.
-          </p>
-        </div>
-
+      <div className="flex justify-end">
         <Button
           type="button"
           variant="outline"
@@ -259,7 +252,7 @@ export function AppearancePanel() {
         />
       </SettingGroup>
 
-      <SettingGroup title="Page layout">
+      <SettingGroup title="Layout">
         <NumberSetting
           label="Page margin"
           value={appearance.pageMargin}
@@ -289,7 +282,7 @@ export function AppearancePanel() {
         />
       </SettingGroup>
 
-      <SettingGroup title="Section headings">
+      <SettingGroup title="Heading styles">
         <ChoiceSetting
           label="Heading style"
           value={appearance.headingStyle}
@@ -300,7 +293,9 @@ export function AppearancePanel() {
           ]}
           onChange={(value) => update("headingStyle", value)}
         />
+      </SettingGroup>
 
+      <SettingGroup title="Divider styles">
         <ChoiceSetting
           label="Divider style"
           value={appearance.dividerStyle}

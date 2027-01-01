@@ -56,13 +56,11 @@ export function EditorPanel({ section }: EditorPanelProps) {
       case "additional":
         return <AdditionalInfoForm />;
 
+      case "templates":
+        return <TemplateGallery />;
+
       case "appearance":
-        return (
-          <div className="space-y-6">
-            <TemplateGallery />
-            <AppearancePanel />
-          </div>
-        );
+        return <AppearancePanel />;
 
       default:
         return <SectionPlaceholder title={section.label} />;

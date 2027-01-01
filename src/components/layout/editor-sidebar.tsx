@@ -27,13 +27,18 @@ export function EditorSidebar({
   const personalSection = editorSections.find(
     (section) => section.id === "personal",
   );
+  const templatesSection = editorSections.find(
+    (section) => section.id === "templates",
+  );
   const appearanceSection = editorSections.find(
     (section) => section.id === "appearance",
   );
   const sectionsById = useMemo(() => {
     const sections = editorSections.filter(
       (section): section is ReorderableEditorSection =>
-        section.id !== "personal" && section.id !== "appearance",
+        section.id !== "personal" &&
+        section.id !== "templates" &&
+        section.id !== "appearance",
     );
 
     const sectionsById = new Map<ResumeSectionId, ReorderableEditorSection>();
@@ -69,7 +74,6 @@ export function EditorSidebar({
   }
 
   const PersonalIcon = personalSection?.icon;
-  const AppearanceIcon = appearanceSection?.icon;
 
   return (
     <aside
@@ -119,29 +123,30 @@ export function EditorSidebar({
             onReorder={handleReorder}
             instructionsId={instructionsId}
           />
-          {appearanceSection && (
-            <Button
-              type="button"
-              variant="ghost"
-              title={appearanceSection.description}
-              onClick={() => onSectionChange(appearanceSection.id)}
-              aria-current={
-                activeSection === appearanceSection.id ? "page" : undefined
-              }
-              className={`h-auto w-full justify-start gap-3 px-3 py-2.5 text-left font-normal ${
-                activeSection === appearanceSection.id
-                  ? "bg-primary/10 font-medium text-primary hover:bg-primary/15 hover:text-primary"
-                  : "text-muted-foreground"
-              }`}
-            >
-              {AppearanceIcon && (
-                <AppearanceIcon className="size-4 shrink-0" />
-              )}
-              <span className="min-w-0 flex-1 truncate">
-                {appearanceSection.label}
-              </span>
-            </Button>
-          )}
+          {[templatesSection, appearanceSection].map((section) => {
+            if (!section) return null;
+
+            const Icon = section.icon;
+
+            return (
+              <Button
+                key={section.id}
+                type="button"
+                variant="ghost"
+                title={section.description}
+                onClick={() => onSectionChange(section.id)}
+                aria-current={activeSection === section.id ? "page" : undefined}
+                className={`h-auto w-full justify-start gap-3 px-3 py-2.5 text-left font-normal ${
+                  activeSection === section.id
+                    ? "bg-primary/10 font-medium text-primary hover:bg-primary/15 hover:text-primary"
+                    : "text-muted-foreground"
+                }`}
+              >
+                <Icon className="size-4 shrink-0" />
+                <span className="min-w-0 flex-1 truncate">{section.label}</span>
+              </Button>
+            );
+          })}
         </div>
       </nav>
 

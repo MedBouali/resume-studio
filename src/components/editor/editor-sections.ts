@@ -5,6 +5,7 @@ import {
   FolderKanban,
   GraduationCap,
   Languages,
+  PanelsTopLeft,
   Palette,
   Settings2,
   UserRound,
@@ -15,7 +16,7 @@ import type { LucideIcon } from "lucide-react";
 import type { ResumeSectionId } from "@/types/resume";
 
 export interface EditorSection {
-  id: ResumeSectionId | "appearance";
+  id: ResumeSectionId | "templates" | "appearance";
   label: string;
   icon: LucideIcon;
   description: string;
@@ -81,9 +82,15 @@ export const editorSections: EditorSection[] = [
     description: "Include any other relevant information.",
   },
   {
+    id: "templates",
+    label: "Templates",
+    icon: PanelsTopLeft,
+    description: "Choose a layout for your resume.",
+  },
+  {
     id: "appearance",
-    label: "Design & Appearance",
+    label: "Appearance",
     icon: Palette,
-    description: "Customize your resume template and visual appearance.",
+    description: "Customize typography, colors, and layout.",
   },
 ];

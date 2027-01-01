@@ -260,9 +260,17 @@ export const useResumeStore = create<ResumeStore>()(
 
       // Resume metadata
       setResumeName: (name) =>
-        set((state) => ({
-          resume: { ...state.resume, name },
-        })),
+        set((state) => {
+          const trimmedName = name.trim();
+
+          if (!trimmedName) {
+            return state;
+          }
+
+          return {
+            resume: { ...state.resume, name: trimmedName },
+          };
+        }),
 
       setTemplate: (template) =>
         set((state) => ({

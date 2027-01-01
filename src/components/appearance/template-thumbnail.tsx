@@ -32,6 +32,24 @@ const thumbnailAppearance: Record<
   academic: { headingColor: "#312f2b", accentColor: "#6d7d68" },
   timeline: { headingColor: "#283d47", accentColor: "#3b8990" },
   "professional-sidebar": { headingColor: "#26384b", accentColor: "#377c78" },
+  "elegant-editorial": { headingColor: "#3d3432", accentColor: "#a77e68" },
+  professional: { headingColor: "#21364f", accentColor: "#b08a50" },
+  "modern-sidebar": {
+    primaryColor: "#223345",
+    headingColor: "#25384b",
+    accentColor: "#6cb8ad",
+  },
+  "creative-portfolio": {
+    primaryColor: "#542e71",
+    headingColor: "#382443",
+    accentColor: "#f08a5d",
+  },
+  compact: { headingColor: "#22313d", accentColor: "#247a78" },
+  contemporary: {
+    primaryColor: "#26415b",
+    headingColor: "#20364c",
+    accentColor: "#db795d",
+  },
 };
 
 const SAMPLE_RESUME: ResumeDocument = {

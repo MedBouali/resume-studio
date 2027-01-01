@@ -5,12 +5,16 @@ interface TemplateSectionsProps {
   resume: ResumeDocument;
   sections?: ResumeSectionId[];
   variant?: "timeline";
+  headingColor?: string;
+  accentColor?: string;
 }
 
 export function TemplateSections({
   resume,
   sections,
   variant,
+  headingColor,
+  accentColor,
 }: TemplateSectionsProps) {
   const { data, appearance, sectionOrder, hiddenSections } = resume;
 
@@ -29,8 +33,8 @@ export function TemplateSections({
           key={sectionId}
           sectionId={sectionId}
           data={data}
-          headingColor={appearance.headingColor}
-          accentColor={appearance.accentColor}
+          headingColor={headingColor ?? appearance.headingColor}
+          accentColor={accentColor ?? appearance.accentColor}
           variant={variant}
         />
       ))}

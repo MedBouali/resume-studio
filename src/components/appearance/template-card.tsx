@@ -53,11 +53,16 @@ export const TemplateCard = memo(function TemplateCard({
         <div className="flex items-center justify-between gap-2">
           <span className="truncate text-sm font-semibold">{template.name}</span>
 
-          {template.recommended && (
-            <Badge variant="secondary" className="text-[10px]">
-              Recommended
+          <div className="flex shrink-0 items-center gap-1.5">
+            <Badge variant="outline" className="text-[10px]">
+              {template.category}
             </Badge>
-          )}
+            {template.recommended && (
+              <Badge variant="secondary" className="text-[10px]">
+                Recommended
+              </Badge>
+            )}
+          </div>
         </div>
 
         <p className="text-xs leading-relaxed text-muted-foreground">

@@ -16,6 +16,12 @@ import { BoldTemplate } from "./bold-template";
 import { AcademicTemplate } from "./academic-template";
 import { TimelineTemplate } from "./timeline-template";
 import { ProfessionalSidebarTemplate } from "./professional-sidebar-template";
+import { ElegantEditorialTemplate } from "./elegant-editorial-template";
+import { ProfessionalTemplate } from "./professional-template";
+import { ModernSidebarTemplate } from "./modern-sidebar-template";
+import { CreativePortfolioTemplate } from "./creative-portfolio-template";
+import { CompactTemplate } from "./compact-template";
+import { ContemporaryTemplate } from "./contemporary-template";
 
 export const TEMPLATE_REGISTRY: Record<
   ResumeTemplate,
@@ -35,4 +41,10 @@ export const TEMPLATE_REGISTRY: Record<
   academic: AcademicTemplate,
   timeline: TimelineTemplate,
   "professional-sidebar": ProfessionalSidebarTemplate,
+  "elegant-editorial": ElegantEditorialTemplate,
+  professional: ProfessionalTemplate,
+  "modern-sidebar": ModernSidebarTemplate,
+  "creative-portfolio": CreativePortfolioTemplate,
+  compact: CompactTemplate,
+  contemporary: ContemporaryTemplate,
 };

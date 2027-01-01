@@ -70,8 +70,44 @@ export const RESUME_TEMPLATES = [
   },
   {
     id: "elegant",
+    name: "Elegant Classic",
+    description: "Centered serif typography and a graceful editorial touch.",
+    category: "Creative",
+  },
+  {
+    id: "elegant-editorial",
     name: "Elegant",
-    description: "Refined serif typography and a graceful editorial touch.",
+    description: "Editorial typography and precise, understated detail.",
+    category: "Professional",
+  },
+  {
+    id: "professional",
+    name: "Professional",
+    description: "A disciplined corporate layout with a confident nameplate.",
+    category: "Professional",
+  },
+  {
+    id: "modern-sidebar",
+    name: "Modern Sidebar",
+    description: "A deep-color profile rail balances a crisp career timeline.",
+    category: "Professional",
+  },
+  {
+    id: "creative-portfolio",
+    name: "Creative Portfolio",
+    description: "Expressive typography and an art-directed portfolio header.",
+    category: "Creative",
+  },
+  {
+    id: "compact",
+    name: "Compact",
+    description: "A tightly composed layout that makes room for more detail.",
+    category: "Professional",
+  },
+  {
+    id: "contemporary",
+    name: "Contemporary",
+    description: "Asymmetric composition with modern, restrained color.",
     category: "Creative",
   },
   {

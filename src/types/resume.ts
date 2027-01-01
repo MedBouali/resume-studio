@@ -9,10 +9,16 @@ export type ResumeTemplate =
   | "corporate"
   | "tech-pro"
   | "elegant"
+  | "elegant-editorial"
   | "bold"
   | "academic"
   | "timeline"
-  | "professional-sidebar";
+  | "professional-sidebar"
+  | "professional"
+  | "modern-sidebar"
+  | "creative-portfolio"
+  | "compact"
+  | "contemporary";
 
 export type FontFamily =
   | "geist"

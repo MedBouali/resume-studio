@@ -29,12 +29,12 @@ const roboto = Roboto({
 
 export const metadata: Metadata = {
   title: {
-    default: "Resume Studio",
-    template: "%s | Resume Studio",
+    default: "Resume Works",
+    template: "%s | Resume Works",
   },
   description:
     "Create professional resumes with customizable templates and a live preview.",
-  applicationName: "Resume Studio",
+  applicationName: "Resume Works",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

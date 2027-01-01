@@ -12,13 +12,18 @@ import {
 } from "lucide-react";
 
 import type { LucideIcon } from "lucide-react";
+import type { ResumeSectionId } from "@/types/resume";
 
 export interface EditorSection {
-  id: string;
+  id: ResumeSectionId | "appearance";
   label: string;
   icon: LucideIcon;
   description: string;
 }
+
+export type ReorderableEditorSection = Omit<EditorSection, "id"> & {
+  id: Exclude<ResumeSectionId, "personal">;
+};
 
 export const editorSections: EditorSection[] = [
   {

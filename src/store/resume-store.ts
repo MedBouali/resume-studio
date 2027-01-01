@@ -723,12 +723,24 @@ export const useResumeStore = create<ResumeStore>()(
         }),
 
       reorderSections: (sections) =>
-        set((state) => ({
-          resume: {
-            ...state.resume,
-            sectionOrder: [...sections],
-          },
-        })),
+        set((state) => {
+          const sectionSet = new Set(sections);
+          const hasEverySection =
+            sections.length === defaultSectionOrder.length &&
+            sectionSet.size === defaultSectionOrder.length &&
+            defaultSectionOrder.every((section) => sectionSet.has(section));
+
+          if (!hasEverySection || sections[0] !== "personal") {
+            return state;
+          }
+
+          return {
+            resume: {
+              ...state.resume,
+              sectionOrder: [...sections],
+            },
+          };
+        }),
 
       // General
       resetResume: () =>

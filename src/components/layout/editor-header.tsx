@@ -5,7 +5,7 @@ import {
   AlertCircle,
   ArrowDownToLine,
   Check,
-  FileUser,
+  FileTextSparkles,
   LoaderCircle,
   Redo2,
   Undo2,
@@ -30,7 +30,7 @@ export function EditorHeader() {
   const nameInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    document.title = resumeName;
+    document.title = `${resumeName} | Resume Works`;
   }, [resumeName]);
 
   useEffect(() => {
@@ -98,9 +98,11 @@ export function EditorHeader() {
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-card px-4 sm:px-6">
       <div className="flex items-center gap-2">
-        <FileUser className="size-6 text-primary" />
+        <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-primary to-violet-600 text-primary-foreground shadow-sm">
+          <FileTextSparkles className="size-5" aria-hidden="true" />
+        </span>
         <div className="min-w-0">
-          <p className="text-sm font-semibold">Resume Studio</p>
+          <p className="text-sm font-semibold">Resume Works</p>
           {isRenaming ? (
             <div className="flex items-center gap-1">
               <Input

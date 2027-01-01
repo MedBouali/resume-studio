@@ -1,6 +1,7 @@
 "use client";
 
-import { Eye, Pencil } from "lucide-react";
+import { ChevronDown, Eye, Pencil } from "lucide-react";
+import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { EditorSidebar } from "@/components/layout/editor-sidebar";
@@ -10,6 +11,7 @@ import { useEditorWorkspace } from "@/hooks/use-editor-workspace";
 import { cn } from "@/lib/utils";
 
 export function EditorWorkspace() {
+  const [mobileSectionsOpen, setMobileSectionsOpen] = useState(false);
   const {
     activeSection,
     currentSection,
@@ -52,6 +54,48 @@ export function EditorWorkspace() {
             Preview
           </Button>
         </div>
+        {mobileView === "editor" && (
+          <div className="mt-2">
+            <Button
+              type="button"
+              variant="outline"
+              title="Choose a resume section"
+              aria-label={
+                mobileSectionsOpen
+                  ? "Hide resume section navigation"
+                  : `Choose a resume section. Current section: ${currentSection?.label ?? "none"}`
+              }
+              aria-expanded={mobileSectionsOpen}
+              aria-controls="mobile-resume-sections"
+              onClick={() => setMobileSectionsOpen((open) => !open)}
+              className="w-full justify-between"
+            >
+              <span className="truncate">
+                {currentSection?.label ?? "Choose a resume section"}
+              </span>
+              <ChevronDown
+                className={`size-4 transition-transform ${
+                  mobileSectionsOpen ? "rotate-180" : ""
+                }`}
+              />
+            </Button>
+            <div
+              id="mobile-resume-sections"
+              hidden={!mobileSectionsOpen}
+              className="mt-2 h-64 max-h-[45vh] overflow-y-auto rounded-lg border border-border bg-card"
+            >
+              <EditorSidebar
+                activeSection={activeSection}
+                onSectionChange={(section) => {
+                  setActiveSection(section);
+                  setMobileSectionsOpen(false);
+                }}
+                compact
+                instructionsId="mobile-section-reorder-instructions"
+              />
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="grid min-h-0 flex-1 grid-cols-1 overflow-hidden lg:grid-cols-[250px_minmax(280px,1fr)_minmax(400px,45%)]">
@@ -60,6 +104,7 @@ export function EditorWorkspace() {
           <EditorSidebar
             activeSection={activeSection}
             onSectionChange={setActiveSection}
+            instructionsId="desktop-section-reorder-instructions"
           />
         </div>
 

@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 
 export function EditorWorkspace() {
   const [mobileSectionsOpen, setMobileSectionsOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const {
     activeSection,
     currentSection,
@@ -98,12 +99,23 @@ export function EditorWorkspace() {
         )}
       </div>
 
-      <div className="editor-workspace-grid grid min-h-0 flex-1 grid-cols-1 overflow-hidden lg:grid-cols-[250px_minmax(280px,1fr)_minmax(400px,45%)]">
+      <div
+        className={cn(
+          "editor-workspace-grid grid min-h-0 flex-1 grid-cols-1 overflow-hidden",
+          sidebarCollapsed
+            ? "lg:grid-cols-[88px_minmax(280px,1fr)_minmax(400px,55%)]"
+            : "lg:grid-cols-[250px_minmax(280px,1fr)_minmax(400px,45%)]",
+        )}
+      >
         {/* Sidebar */}
         <div className="hidden min-h-0 overflow-y-auto lg:block">
           <EditorSidebar
             activeSection={activeSection}
             onSectionChange={setActiveSection}
+            collapsed={sidebarCollapsed}
+            onToggleCollapse={() =>
+              setSidebarCollapsed((collapsed) => !collapsed)
+            }
             instructionsId="desktop-section-reorder-instructions"
           />
         </div>

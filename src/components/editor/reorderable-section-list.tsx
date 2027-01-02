@@ -13,6 +13,7 @@ interface ReorderableSectionListProps {
   activeSection: string;
   onSectionChange: (section: string) => void;
   onReorder: (sectionIds: ResumeSectionId[]) => void;
+  collapsed?: boolean;
   instructionsId: string;
 }
 
@@ -26,6 +27,7 @@ export function ReorderableSectionList({
   activeSection,
   onSectionChange,
   onReorder,
+  collapsed = false,
   instructionsId,
 }: ReorderableSectionListProps) {
   const [draggedSectionId, setDraggedSectionId] = useState<string | null>(null);
@@ -162,24 +164,34 @@ export function ReorderableSectionList({
             <Button
               type="button"
               variant="ghost"
-              title={section.description}
+              title={section.label}
               onClick={() => onSectionChange(section.id)}
               aria-current={isActive ? "page" : undefined}
-              className={`h-auto min-w-0 flex-1 justify-start gap-3 px-3 py-2.5 text-left font-normal ${
+              className={cn(
+                "font-normal",
+                collapsed
+                  ? "size-9 flex-none justify-center p-0"
+                  : "h-auto min-w-0 flex-1 justify-start gap-3 px-3 py-2.5 text-left",
                 isActive
                   ? "bg-primary/10 font-medium text-primary hover:bg-primary/15 hover:text-primary"
-                  : "text-muted-foreground"
-              }`}
+                  : "text-muted-foreground",
+              )}
             >
               <Icon className="size-4 shrink-0" />
-              <span className="min-w-0 flex-1 truncate">{section.label}</span>
+              <span
+                className={cn(
+                  collapsed ? "sr-only" : "min-w-0 flex-1 truncate",
+                )}
+              >
+                {section.label}
+              </span>
             </Button>
             <Button
               type="button"
               variant="ghost"
               size="icon-sm"
               draggable
-              title={`Drag to reorder ${section.label}`}
+              title={`Reorder ${section.label}`}
               aria-label={`Reorder ${section.label}`}
               aria-describedby={instructionsId}
               aria-keyshortcuts="ArrowUp ArrowDown"

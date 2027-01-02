@@ -1,11 +1,13 @@
 "use client";
 
 import { useMemo } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { editorSections } from "@/components/editor/editor-sections";
 import { ReorderableSectionList } from "@/components/editor/reorderable-section-list";
 import type { ReorderableEditorSection } from "@/components/editor/editor-sections";
+import { cn } from "@/lib/utils";
 import { useResumeStore } from "@/store/resume-store";
 import type { ResumeSectionId } from "@/types/resume";
 
@@ -13,6 +15,8 @@ interface EditorSidebarProps {
   activeSection: string;
   onSectionChange: (section: string) => void;
   compact?: boolean;
+  collapsed?: boolean;
+  onToggleCollapse?: () => void;
   instructionsId: string;
 }
 
@@ -20,6 +24,8 @@ export function EditorSidebar({
   activeSection,
   onSectionChange,
   compact = false,
+  collapsed = false,
+  onToggleCollapse,
   instructionsId,
 }: EditorSidebarProps) {
   const sectionOrder = useResumeStore((state) => state.resume.sectionOrder);
@@ -77,41 +83,79 @@ export function EditorSidebar({
 
   return (
     <aside
-      className={`flex h-full flex-col bg-card ${
-        compact ? "" : "border-r border-border"
-      }`}
+      className={cn(
+        "flex h-full flex-col bg-card",
+        !compact && "border-r border-border",
+      )}
     >
       {!compact && (
-        <div className="border-b border-border px-5 py-4">
-          <p className="text-sm font-semibold">Resume sections</p>
-          <p className="mt-1 text-xs text-muted-foreground">
-            Build your professional profile
-          </p>
+        <div
+          className={cn(
+            "flex items-center border-b border-border",
+            collapsed ? "justify-center px-2 py-3" : "gap-3 px-5 py-4",
+          )}
+        >
+          {!collapsed && (
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-semibold">Resume sections</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Build your professional profile
+              </p>
+            </div>
+          )}
+          {onToggleCollapse && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+              aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+              aria-expanded={!collapsed}
+              onClick={onToggleCollapse}
+            >
+              {collapsed ? (
+                <ChevronRight className="size-4" />
+              ) : (
+                <ChevronLeft className="size-4" />
+              )}
+            </Button>
+          )}
         </div>
       )}
 
       <nav
         aria-label="Resume editing sections"
-        className={`flex-1 overflow-y-auto ${compact ? "p-2" : "p-3"}`}
+        className={cn(
+          "flex-1 overflow-y-auto",
+          compact || collapsed ? "p-2" : "p-3",
+        )}
       >
         <div className="space-y-1">
           {personalSection && (
             <Button
               type="button"
               variant="ghost"
-              title={personalSection.description}
+              title={personalSection.label}
               onClick={() => onSectionChange(personalSection.id)}
               aria-current={
                 activeSection === personalSection.id ? "page" : undefined
               }
-              className={`h-auto w-full justify-start gap-3 px-3 py-2.5 text-left font-normal ${
+              className={cn(
+                "font-normal",
+                collapsed
+                  ? "size-9 justify-center p-0"
+                  : "h-auto w-full justify-start gap-3 px-3 py-2.5 text-left",
                 activeSection === personalSection.id
                   ? "bg-primary/10 font-medium text-primary hover:bg-primary/15 hover:text-primary"
-                  : "text-muted-foreground"
-              }`}
+                  : "text-muted-foreground",
+              )}
             >
               {PersonalIcon && <PersonalIcon className="size-4 shrink-0" />}
-              <span className="min-w-0 flex-1 truncate">
+              <span
+                className={cn(
+                  collapsed ? "sr-only" : "min-w-0 flex-1 truncate",
+                )}
+              >
                 {personalSection.label}
               </span>
             </Button>
@@ -121,6 +165,7 @@ export function EditorSidebar({
             activeSection={activeSection}
             onSectionChange={onSectionChange}
             onReorder={handleReorder}
+            collapsed={collapsed}
             instructionsId={instructionsId}
           />
           {[templatesSection, appearanceSection].map((section) => {
@@ -133,24 +178,34 @@ export function EditorSidebar({
                 key={section.id}
                 type="button"
                 variant="ghost"
-                title={section.description}
+                title={section.label}
                 onClick={() => onSectionChange(section.id)}
                 aria-current={activeSection === section.id ? "page" : undefined}
-                className={`h-auto w-full justify-start gap-3 px-3 py-2.5 text-left font-normal ${
+                className={cn(
+                  "font-normal",
+                  collapsed
+                    ? "size-9 justify-center p-0"
+                    : "h-auto w-full justify-start gap-3 px-3 py-2.5 text-left",
                   activeSection === section.id
                     ? "bg-primary/10 font-medium text-primary hover:bg-primary/15 hover:text-primary"
-                    : "text-muted-foreground"
-                }`}
+                    : "text-muted-foreground",
+                )}
               >
                 <Icon className="size-4 shrink-0" />
-                <span className="min-w-0 flex-1 truncate">{section.label}</span>
+                <span
+                  className={cn(
+                    collapsed ? "sr-only" : "min-w-0 flex-1 truncate",
+                  )}
+                >
+                  {section.label}
+                </span>
               </Button>
             );
           })}
         </div>
       </nav>
 
-      {!compact && (
+      {!compact && !collapsed && (
         <div className="border-t border-border p-4">
           <p className="text-xs leading-relaxed text-muted-foreground">
             Tip: Complete each section to build a stronger, more comprehensive

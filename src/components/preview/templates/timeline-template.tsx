@@ -8,7 +8,7 @@ export function TimelineTemplate({ resume }: ResumeTemplateProps) {
   return (
     <div className="flex flex-col gap-[var(--resume-section-spacing)]">
       {!hiddenSections.includes("personal") && (
-        <div className="space-y-3">
+        <div className="space-y-3" data-resume-profile-header="">
           <p
             className="resume-small-text font-semibold uppercase tracking-[0.22em]"
             style={{ color: appearance.accentColor }}

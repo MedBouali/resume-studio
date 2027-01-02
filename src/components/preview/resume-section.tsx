@@ -77,7 +77,10 @@ function ExperienceDescription({ description }: { description: string }) {
   }
 
   return (
-    <div className="mt-2 space-y-1 resume-body-text">
+    <div
+      data-resume-entry-description=""
+      className="mt-2 space-y-1 resume-body-text"
+    >
       {blocks.map((block, index) =>
         block.type === "list" ? (
           <ul key={index} className="list-disc pl-5">
@@ -113,11 +116,17 @@ export function ResumeSection({
       if (!data.summary.trim()) return null;
 
       return (
-        <section>
+        <section data-resume-section-id={sectionId}>
           <SectionHeading {...headingProps}>
             Professional Summary
           </SectionHeading>
-          <p className="whitespace-pre-line resume-body-text">{data.summary}</p>
+          <p
+            data-resume-entry-index={0}
+            data-resume-entry-description=""
+            className="whitespace-pre-line resume-body-text"
+          >
+            {data.summary}
+          </p>
         </section>
       );
 
@@ -125,13 +134,14 @@ export function ResumeSection({
       if (data.experience.length === 0) return null;
 
       return (
-        <section>
+        <section data-resume-section-id={sectionId}>
           <SectionHeading {...headingProps}>Work Experience</SectionHeading>
 
           <div className="space-y-4">
-            {data.experience.map((item) => (
+            {data.experience.map((item, index) => (
               <article
                 key={item.id}
+                data-resume-entry-index={index}
                 className={timeline ? "relative border-l-2 pb-1 pl-4" : ""}
                 style={timeline ? { borderColor: `${accentColor}40` } : undefined}
               >
@@ -173,13 +183,14 @@ export function ResumeSection({
       if (data.education.length === 0) return null;
 
       return (
-        <section>
+        <section data-resume-section-id={sectionId}>
           <SectionHeading {...headingProps}>Education</SectionHeading>
 
           <div className="space-y-4">
-            {data.education.map((item) => (
+            {data.education.map((item, index) => (
               <article
                 key={item.id}
+                data-resume-entry-index={index}
                 className={timeline ? "relative border-l-2 pb-1 pl-4" : ""}
                 style={timeline ? { borderColor: `${accentColor}40` } : undefined}
               >
@@ -210,7 +221,10 @@ export function ResumeSection({
                 </p>
 
                 {item.description && (
-                  <p className="mt-2 whitespace-pre-line resume-body-text">
+                  <p
+                    data-resume-entry-description=""
+                    className="mt-2 whitespace-pre-line resume-body-text"
+                  >
                     {item.description}
                   </p>
                 )}
@@ -224,10 +238,16 @@ export function ResumeSection({
       if (data.skills.length === 0) return null;
 
       return (
-        <section>
+        <section data-resume-section-id={sectionId}>
           <SectionHeading {...headingProps}>Skills</SectionHeading>
 
-          <p className="resume-body-text">{data.skills.join(" · ")}</p>
+          <p
+            data-resume-entry-index={0}
+            data-resume-entry-description=""
+            className="resume-body-text"
+          >
+            {data.skills.join(" · ")}
+          </p>
         </section>
       );
 
@@ -235,12 +255,16 @@ export function ResumeSection({
       if (data.languages.length === 0) return null;
 
       return (
-        <section>
+        <section data-resume-section-id={sectionId}>
           <SectionHeading {...headingProps}>Languages</SectionHeading>
 
           <div className="space-y-1">
-            {data.languages.map((language) => (
-              <p key={language.id} className="resume-body-text">
+            {data.languages.map((language, index) => (
+              <p
+                key={language.id}
+                data-resume-entry-index={index}
+                className="resume-body-text"
+              >
                 <span className="font-medium">{language.name}</span>
                 {language.proficiency && (
                   <span className="resume-muted-text">
@@ -258,12 +282,12 @@ export function ResumeSection({
       if (data.projects.length === 0) return null;
 
       return (
-        <section>
+        <section data-resume-section-id={sectionId}>
           <SectionHeading {...headingProps}>Projects</SectionHeading>
 
           <div className="space-y-4">
-            {data.projects.map((project) => (
-              <article key={project.id}>
+            {data.projects.map((project, index) => (
+              <article key={project.id} data-resume-entry-index={index}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                   <h3 className="resume-body-text font-semibold">
                     {project.name}
@@ -292,7 +316,10 @@ export function ResumeSection({
                 )}
 
                 {project.description && (
-                  <p className="mt-2 whitespace-pre-line resume-body-text">
+                  <p
+                    data-resume-entry-description=""
+                    className="mt-2 whitespace-pre-line resume-body-text"
+                  >
                     {project.description}
                   </p>
                 )}
@@ -306,12 +333,15 @@ export function ResumeSection({
       if (data.certifications.length === 0) return null;
 
       return (
-        <section>
+        <section data-resume-section-id={sectionId}>
           <SectionHeading {...headingProps}>Certifications</SectionHeading>
 
           <div className="space-y-3">
-            {data.certifications.map((certification) => (
-              <article key={certification.id}>
+            {data.certifications.map((certification, index) => (
+              <article
+                key={certification.id}
+                data-resume-entry-index={index}
+              >
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                   <h3 className="resume-body-text font-semibold">
                     {certification.name}
@@ -352,11 +382,18 @@ export function ResumeSection({
 
       return (
         <>
-          {data.additionalInfo.map((item) => (
-            <section key={item.id}>
+          {data.additionalInfo.map((item, index) => (
+            <section
+              key={item.id}
+              data-resume-section-id={sectionId}
+              data-resume-entry-index={index}
+            >
               <SectionHeading {...headingProps}>{item.title}</SectionHeading>
 
-              <p className="whitespace-pre-line resume-body-text">
+              <p
+                data-resume-entry-description=""
+                className="whitespace-pre-line resume-body-text"
+              >
                 {item.content}
               </p>
             </section>

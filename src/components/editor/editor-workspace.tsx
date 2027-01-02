@@ -98,7 +98,7 @@ export function EditorWorkspace() {
         )}
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-cols-1 overflow-hidden lg:grid-cols-[250px_minmax(280px,1fr)_minmax(400px,45%)]">
+      <div className="editor-workspace-grid grid min-h-0 flex-1 grid-cols-1 overflow-hidden lg:grid-cols-[250px_minmax(280px,1fr)_minmax(400px,45%)]">
         {/* Sidebar */}
         <div className="hidden min-h-0 overflow-y-auto lg:block">
           <EditorSidebar
@@ -124,6 +124,7 @@ export function EditorWorkspace() {
           className={cn(
             "preview-container min-h-0 overflow-y-auto",
             mobileView === "preview" ? "block" : "hidden",
+            mobileView === "editor" && "preview-measurement",
             "lg:block",
           )}
         >

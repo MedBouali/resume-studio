@@ -14,7 +14,7 @@ export function ResumePage({ resume }: ResumePageProps) {
 
   return (
     <article
-      className="resume-page mx-auto min-h-[297mm] w-full max-w-[210mm] shadow-xl print:min-h-0 print:max-w-none print:shadow-none"
+      className="resume-page mx-auto h-[297mm] w-[210mm] shrink-0 shadow-lg"
       style={appearanceStyles}
     >
       <TemplateComponent resume={resume} />

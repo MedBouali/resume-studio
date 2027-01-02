@@ -103,6 +103,44 @@
   text-transform: var(--resume-text-transform);
 }
 
+.resume-preview-pages .resume-page {
+  height: 297mm;
+  min-height: 297mm;
+  width: 210mm;
+  max-width: none;
+  flex: none;
+}
+
+.resume-pagination-source {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  z-index: -1;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.resume-pagination-source .resume-page {
+  height: auto;
+  min-height: 297mm;
+  box-shadow: none;
+}
+
+@media screen and (max-width: 1023px) {
+  .preview-container.preview-measurement {
+    position: fixed;
+    top: 0;
+    left: -10000px;
+    z-index: -1;
+    display: block !important;
+    width: 210mm;
+    height: 297mm;
+    overflow: visible;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
 .resume-page > div,
 .template-thumbnail-page > div {
   width: 100%;
@@ -272,15 +310,26 @@ button:disabled {
     visibility: hidden !important;
   }
 
-  /* Show only the resume */
-  .resume-page,
-  .resume-page * {
+  /* Show only the measured preview pages. */
+  .resume-preview-pages,
+  .resume-preview-pages * {
     visibility: visible !important;
   }
 
   /* Remove layout restrictions */
+  .app-shell {
+    display: block !important;
+    width: 210mm !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .app-shell > header {
+    display: none !important;
+  }
+
   .editor-workspace,
-  .editor-workspace > div,
   .preview-container {
     overflow: visible !important;
   }
@@ -290,6 +339,24 @@ button:disabled {
     position: static !important;
     width: 210mm !important;
     height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .editor-workspace > :not(.editor-workspace-grid) {
+    display: none !important;
+  }
+
+  .editor-workspace-grid {
+    display: block !important;
+    position: static !important;
+    width: 210mm !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .editor-workspace-grid > :not(.preview-container) {
+    display: none !important;
   }
 
   .preview-container {
@@ -300,14 +367,34 @@ button:disabled {
     overflow: visible !important;
   }
 
-  .resume-page {
-    position: absolute !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 210mm !important;
-    min-height: 297mm !important;
+  .preview-container > div {
     height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  .resume-preview-pages {
+    display: block !important;
+    position: static !important;
+    width: 210mm !important;
+    height: auto !important;
+    gap: 0 !important;
+    margin: 0 !important;
+  }
+
+  .resume-preview-pages .resume-page {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    display: block !important;
+    width: 210mm !important;
+    min-width: 210mm !important;
     max-width: none !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    break-after: page !important;
+    page-break-after: always !important;
     margin: 0 !important;
     box-shadow: none !important;
     overflow: visible !important;
@@ -315,6 +402,11 @@ button:disabled {
 
     print-color-adjust: exact !important;
     -webkit-print-color-adjust: exact !important;
+  }
+
+  .resume-preview-pages .resume-page:last-child {
+    break-after: auto !important;
+    page-break-after: auto !important;
   }
 
   .resume-sections {

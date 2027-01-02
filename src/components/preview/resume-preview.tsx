@@ -40,10 +40,10 @@ export function ResumePreview() {
   }, [resume]);
 
   return (
-    <div className="h-full min-h-0 w-fit overflow-auto bg-muted/40 p-4 md:p-8 print:overflow-visible print:bg-white print:p-0">
+    <div className="h-full min-h-0 overflow-auto bg-muted/40 px-4 py-4 md:px-8 md:py-8 print:overflow-visible print:bg-white print:p-0">
       <div
         ref={pagesRef}
-        className="resume-preview-pages flex flex-col items-center gap-8 print:gap-0"
+        className="resume-preview-pages flex w-full min-w-max flex flex-col items-center gap-8 print:gap-0"
       />
       <div ref={sourceRef} className="resume-pagination-source" aria-hidden>
         <ResumePage resume={resume} />

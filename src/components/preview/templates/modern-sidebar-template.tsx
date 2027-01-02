@@ -20,12 +20,15 @@ export function ModernSidebarTemplate({ resume }: ResumeTemplateProps) {
     <div className="grid grid-cols-[minmax(0,0.78fr)_minmax(0,1.55fr)] gap-[var(--resume-section-spacing)]">
       <aside
         className="flex min-w-0 flex-col gap-[var(--resume-section-spacing)] border-t-4 p-4"
-        style={{
-          backgroundColor: appearance.primaryColor,
-          borderColor: appearance.accentColor,
-          color: appearance.backgroundColor,
-          "--resume-secondary-color": appearance.backgroundColor,
-        } as CSSProperties}
+        style={
+          {
+            backgroundColor: appearance.primaryColor,
+            borderColor: appearance.accentColor,
+            color: appearance.backgroundColor,
+            borderRadius: appearance.personalInfoBorderRadius,
+            "--resume-secondary-color": appearance.backgroundColor,
+          } as CSSProperties
+        }
       >
         {!hiddenSections.includes("personal") && (
           <header className="flex min-w-0 flex-col gap-2">

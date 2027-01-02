@@ -22,6 +22,7 @@ export function CreativePortfolioTemplate({ resume }: ResumeTemplateProps) {
           style={{
             backgroundColor: appearance.primaryColor,
             color: appearance.backgroundColor,
+            borderRadius: appearance.personalInfoBorderRadius,
           }}
         >
           <div

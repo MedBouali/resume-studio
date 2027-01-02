@@ -297,6 +297,7 @@ function ChoiceSetting<T extends string>({
 
 export function AppearancePanel() {
   const appearance = useResumeStore((state) => state.resume.appearance);
+  const template = useResumeStore((state) => state.resume.template);
   const updateAppearance = useResumeStore((state) => state.updateAppearance);
   const resetAppearance = useResumeStore((state) => state.resetAppearance);
 
@@ -481,6 +482,24 @@ export function AppearancePanel() {
             onChange={(value) => update("backgroundColor", value)}
           />
         </div>
+      </SettingGroup>
+
+      <SettingGroup
+        title="Personal Info Panel"
+        description="Adjust the corner radius of colored personal-info panels."
+      >
+        <NumberSetting
+          label="Border radius"
+          value={
+            appearance.personalInfoBorderRadius ??
+            (template === "creative" ? 12.8 : 0)
+          }
+          min={0}
+          max={32}
+          step={0.1}
+          suffix=" px"
+          onChange={(value) => update("personalInfoBorderRadius", value)}
+        />
       </SettingGroup>
 
       <SettingGroup

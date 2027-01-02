@@ -14,6 +14,7 @@ export function CorporateTemplate({ resume }: ResumeTemplateProps) {
           style={{
             backgroundColor: appearance.headingColor,
             color: appearance.backgroundColor,
+            borderRadius: appearance.personalInfoBorderRadius,
           }}
         >
           <ResumeProfilePicture

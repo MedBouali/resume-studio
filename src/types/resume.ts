@@ -158,6 +158,7 @@ export interface AppearanceSettings {
   dividerStyle: DividerStyle;
   dividerThickness: number;
   headingSpacing: number;
+  personalInfoBorderRadius?: number;
 
   profilePictureSize: number;
   profilePictureShape: ProfilePictureShape;

@@ -2,9 +2,7 @@ import type { ResumeTemplateProps } from "./template-types";
 import { ResumeProfilePicture } from "../resume-profile-picture";
 import { TemplateSections } from "./template-sections";
 
-export function CreativePortfolioTemplate({
-  resume,
-}: ResumeTemplateProps) {
+export function CreativePortfolioTemplate({ resume }: ResumeTemplateProps) {
   const { data, appearance, hiddenSections } = resume;
   const personalInfo = data.personalInfo;
   const contactItems = [

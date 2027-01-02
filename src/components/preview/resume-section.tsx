@@ -60,6 +60,41 @@ function SectionHeading({
   );
 }
 
+function ExperienceDescription({ description }: { description: string }) {
+  const blocks: { type: "text" | "list"; lines: string[] }[] = [];
+
+  for (const line of description.split(/\r?\n/)) {
+    const bullet = line.match(/^\s*(?:[-*•])\s+(.*)$/);
+    const type = bullet ? "list" : "text";
+    const content = bullet?.[1] ?? line;
+    const lastBlock = blocks[blocks.length - 1];
+
+    if (lastBlock?.type === type) {
+      lastBlock.lines.push(content);
+    } else {
+      blocks.push({ type, lines: [content] });
+    }
+  }
+
+  return (
+    <div className="mt-2 space-y-1 resume-body-text">
+      {blocks.map((block, index) =>
+        block.type === "list" ? (
+          <ul key={index} className="list-disc pl-5">
+            {block.lines.map((line, lineIndex) => (
+              <li key={lineIndex}>{line}</li>
+            ))}
+          </ul>
+        ) : (
+          <p key={index} className="whitespace-pre-line">
+            {block.lines.join("\n")}
+          </p>
+        ),
+      )}
+    </div>
+  );
+}
+
 export function ResumeSection({
   sectionId,
   data,
@@ -126,9 +161,7 @@ export function ResumeSection({
                 </p>
 
                 {item.description && (
-                  <p className="mt-2 whitespace-pre-line resume-body-text">
-                    {item.description}
-                  </p>
+                  <ExperienceDescription description={item.description} />
                 )}
               </article>
             ))}

@@ -32,6 +32,8 @@ function ExperienceEntry({ experience }: ExperienceEntryProps) {
     register,
     handleSubmit,
     getValues,
+    setValue,
+    setFocus,
     control,
     reset,
     formState: { errors },
@@ -47,6 +49,21 @@ function ExperienceEntry({ experience }: ExperienceEntryProps) {
     control,
     name: "isCurrent",
   });
+
+  function addBullet() {
+    const description = getValues("description");
+    const separator =
+      description && !description.endsWith("\n") ? "\n" : "";
+    const nextDescription = `${description}${separator}• `;
+
+    setValue("description", nextDescription, {
+      shouldDirty: true,
+      shouldTouch: true,
+      shouldValidate: true,
+    });
+    updateExperience(experience.id, { description: nextDescription });
+    setFocus("description");
+  }
 
   return (
     <Card>
@@ -207,7 +224,17 @@ function ExperienceEntry({ experience }: ExperienceEntryProps) {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor={`description-${experience.id}`}>Description</Label>
+            <div className="flex items-center justify-between gap-3">
+              <Label htmlFor={`description-${experience.id}`}>Description</Label>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={addBullet}
+              >
+                Add bullet
+              </Button>
+            </div>
             <Textarea
               id={`description-${experience.id}`}
               rows={4}
